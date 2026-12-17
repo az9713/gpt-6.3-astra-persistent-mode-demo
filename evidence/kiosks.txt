@@ -1,0 +1,29 @@
+{"positions":[{"i":1,"side":-1,"s":59.620000000000005,"x":[8.797,9.307],"front":9.834000000000001,"height":2.6305,"faces":9410,"draws":5,"dist":59.620000000000005},{"i":5,"side":-1,"s":379.62,"x":[8.784,9.278],"front":0,"height":0,"faces":2192,"draws":4,"dist":48.620000000000005},{"i":12,"side":1,"s":939.62,"x":[8.797,9.307],"front":9.674000000000001,"height":2.6305,"faces":8976,"draws":5,"dist":67.62},{"i":25,"side":-1,"s":1979.62,"x":[8.805,9.269],"front":9.879975335928306,"height":2.7812109728740415,"faces":3226,"draws":5,"dist":38.61999999999989},{"i":37,"side":-1,"s":2939.62,"x":[8.797,9.307],"front":9.912,"height":2.6305,"faces":9512,"draws":5,"dist":54.38000000000011},{"i":44,"side":1,"s":3499.62,"x":[8.784,9.278],"front":0,"height":0,"faces":2182,"draws":4,"dist":77.61999999999989},{"i":64,"side":-1,"s":5099.62,"x":[8.797,9.307],"front":9.731,"height":2.6305,"faces":8976,"draws":5,"dist":76.38000000000011}],"minDist":38.61999999999989,"lowest":2.2460579985588893,"cost":[9512,444,0],"draws":5,"panels":103,"renderer":"ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)"}
+north {
+  distance: 59.46,
+  exposure: 2.24,
+  height: 1.6382,
+  white: 0,
+  black: 0.004
+}
+rack {
+  distance: 1979.31,
+  exposure: 2.299,
+  height: 1.6383,
+  white: 0,
+  black: 0.004
+}
+walking {
+  distance: 56.999,
+  exposure: 1.937,
+  height: 1.6385,
+  white: 0.015,
+  black: 0.004
+}
+passing {
+  distance: 59.876,
+  exposure: 2.201,
+  height: 1.6406,
+  white: 0,
+  black: 0.024
+}

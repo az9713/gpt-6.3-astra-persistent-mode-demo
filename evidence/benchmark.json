@@ -1,0 +1,140 @@
+{
+  "browser": "159.0.8154.60",
+  "fileSHA256": "e5928f3f96b3f7ed137cfd761ee9d46d3c0a002680a25d1e125e3c72b2d2e111",
+  "runs": [
+    {
+      "quality": "balanced",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1814,
+        1020
+      ],
+      "readyMs": 12398,
+      "output": [
+        1920,
+        1080
+      ],
+      "takes": [
+        {
+          "s": 2.39,
+          "end": 14.8,
+          "distance": 12.41,
+          "frames": 861,
+          "seconds": 8.01,
+          "meanFps": 107.53,
+          "medianMs": 7,
+          "p95ms": 14.1,
+          "p99ms": 20.9,
+          "peakMs": 62.7,
+          "above50ms": 1,
+          "sound": "running"
+        },
+        {
+          "s": 1864.29,
+          "end": 1876.7,
+          "distance": 12.41,
+          "frames": 936,
+          "seconds": 8.01,
+          "meanFps": 116.91,
+          "medianMs": 7,
+          "p95ms": 14,
+          "p99ms": 20.5,
+          "peakMs": 27.7,
+          "above50ms": 0,
+          "sound": "running"
+        }
+      ],
+      "averageFps": 112.17
+    },
+    {
+      "quality": "high",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "readyMs": 9223,
+      "output": [
+        1920,
+        1080
+      ],
+      "takes": [
+        {
+          "s": 2.37,
+          "end": 14.77,
+          "distance": 12.4,
+          "frames": 804,
+          "seconds": 8,
+          "meanFps": 100.5,
+          "medianMs": 7.1,
+          "p95ms": 14.1,
+          "p99ms": 14.3,
+          "peakMs": 20.8,
+          "above50ms": 0,
+          "sound": "running"
+        },
+        {
+          "s": 1864.32,
+          "end": 1876.73,
+          "distance": 12.41,
+          "frames": 830,
+          "seconds": 8.01,
+          "meanFps": 103.66,
+          "medianMs": 7,
+          "p95ms": 14.1,
+          "p99ms": 14.3,
+          "peakMs": 27.8,
+          "above50ms": 0,
+          "sound": "running"
+        }
+      ],
+      "averageFps": 102.06
+    },
+    {
+      "quality": "low",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "resolution": [
+        1215,
+        683
+      ],
+      "readyMs": 10441,
+      "output": [
+        1920,
+        1080
+      ],
+      "takes": [
+        {
+          "s": 2.33,
+          "end": 14.73,
+          "distance": 12.4,
+          "frames": 940,
+          "seconds": 8,
+          "meanFps": 117.5,
+          "medianMs": 7,
+          "p95ms": 14,
+          "p99ms": 14.2,
+          "peakMs": 21.1,
+          "above50ms": 0,
+          "sound": "running"
+        },
+        {
+          "s": 1864.31,
+          "end": 1876.72,
+          "distance": 12.41,
+          "frames": 1124,
+          "seconds": 8.01,
+          "meanFps": 140.38,
+          "medianMs": 6.9,
+          "p95ms": 7.2,
+          "p99ms": 13.9,
+          "peakMs": 14.4,
+          "above50ms": 0,
+          "sound": "running"
+        }
+      ],
+      "averageFps": 128.92
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

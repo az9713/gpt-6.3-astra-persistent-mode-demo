@@ -1,0 +1,25 @@
+{
+  "player": "e5928f3f96b3f7ed137cfd761ee9d46d3c0a002680a25d1e125e3c72b2d2e111",
+  "rebuild": "identical",
+  "source": "90ab7a4dbd5f7c09be5da8ff23cf9699e37474129f05e10d2aa3c0d642344747",
+  "members": 147,
+  "movie": "8b6ad89b89a61c7d75f8c03cbe5103e66f54517b4ea0b61456f25161f74d5d27",
+  "images": {
+    ".jpg": 214,
+    ".webp": 178
+  },
+  "routes": {
+    "traversal": {
+      "seconds": 3342.78,
+      "frames": 327992,
+      "over50ms": 61,
+      "fpsWithConcurrentLoad": 98.1
+    },
+    "jog": {
+      "seconds": 1331.45,
+      "frames": 92419,
+      "over50ms": 75,
+      "fpsWithConcurrentLoad": 69.4
+    }
+  }
+}

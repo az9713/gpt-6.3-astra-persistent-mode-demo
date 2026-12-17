@@ -1,0 +1,69 @@
+{
+  "errors": [],
+  "warnings": [],
+  "unusual": [],
+  "loaded": [
+    "/",
+    "/assets/index-Cs7JVGfk.css",
+    "/assets/index-BJQ77F-u.js",
+    "/irradiance.bin",
+    "/sky.hdr",
+    "/ground/bitumen.jpg",
+    "/ground/bitumen_n.jpg",
+    "/ground/bitumen_r.jpg",
+    "/ground/clay.jpg",
+    "/ground/clay_n.jpg",
+    "/ground/clay_r.jpg",
+    "/ground/stone.jpg",
+    "/ground/stone_n.jpg",
+    "/ground/stone_r.jpg",
+    "/ground/concrete.jpg",
+    "/ground/concrete_n.jpg",
+    "/ground/concrete_r.jpg",
+    "/arch/ashlar.webp",
+    "/arch/pavement.webp",
+    "/arch/lobby.webp",
+    "/arch/roof.webp",
+    "/people/arms.bin",
+    "/people/cast.json",
+    "/people/poses.pack",
+    "/arch/curtain.webp",
+    "/arch/grid.webp",
+    "/arch/hedge.webp",
+    "/arch/lettering.webp",
+    "/people/cast.webp",
+    "/shops/signs.webp",
+    "/shops/ad-type.webp",
+    "/shops/campaigns.webp",
+    "/shops/retail.webp",
+    "/kiosk/print.webp"
+  ],
+  "browser": "159.0.8154.60",
+  "base": "http://127.0.0.1:5187",
+  "render": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "probe": {
+      "count": 47520,
+      "depth": 1320,
+      "strength": 0.85
+    },
+    "state": {
+      "s": 0,
+      "x": -10.62,
+      "yaw": -0.382,
+      "pitch": 0.153,
+      "time": 0.0001,
+      "auto": false,
+      "paused": false,
+      "quality": "balanced",
+      "guided": true,
+      "motion": true
+    },
+    "readyMs": 26313.39999999851
+  },
+  "goto": {
+    "s": 2994,
+    "road": "Johnston Road",
+    "progress": "57.8439%"
+  }
+}

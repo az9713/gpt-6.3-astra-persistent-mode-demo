@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#11171c">
+<link rel="icon" href="data:,">
+<title>Island Westbound · Hong Kong on foot</title>
+  <script type="module" crossorigin src="./assets/index-BJQ77F-u.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cs7JVGfk.css">
+</head>
+<body>
+<canvas id="lens" tabindex="0" aria-label="Hong Kong first-person street scene"></canvas>
+<div id="ui">
+<button id="location" aria-label="Open route map" title="Route and controls (M)">
+ <span class="line">HK<span>W</span></span>
+ <span><strong id="district"></strong><small id="road"></small></span>
+ <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 5l6 6 6-6"/></svg>
+ <span id="progress"></span>
+</button>
+<div id="actions">
+ <button id="auto" title="Follow the route (Space)">Auto walk</button>
+ <button id="sound" title="Ambient sound (V)" aria-label="Ambient sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/><path id="mute" d="M3 3l18 18"/></svg></button>
+ <button id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+</div>
+<div id="hint"><kbd>WASD</kbd> Walk <kbd>Drag</kbd> Look <kbd>Shift</kbd> Jog <kbd>M</kbd> Route <kbd>H</kbd> Hide</div>
+<div id="stick"><i></i></div>
+<button id="straight" aria-label="Face forward" title="Face forward (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h5M4 4v5m16-5h-5m5 0v5M4 20h5m-5 0v-5m16 5h-5m5 0v-5"/><circle cx="12" cy="12" r="3.4"/></svg></button>
+<button id="finish" hidden><span>Pottinger Street &nbsp; 砵甸乍街</span>Return to North Point &nbsp; ↺</button>
+<aside id="map" hidden aria-label="Route and walking controls">
+ <header><div><small>HONG KONG ISLAND &nbsp; / &nbsp; WESTBOUND</small><h1>North Point to Central</h1></div><button id="close" aria-label="Close">×</button></header>
+ <div id="chart" title="Click anywhere along the gold line to start there"></div>
+ <div id="distance"></div>
+ <div id="chapters"><small>CHOOSE A VIEW &nbsp; / &nbsp; 19 STOPS <span>KM</span></small><div id="stops"></div></div>
+ <div class="modes">
+   <label>Rendering <select id="quality"><option value="high">High</option><option value="balanced">Balanced</option><option value="low">Performance</option></select></label>
+   <label><input type="checkbox" id="guide"> Look towards landmarks on auto walk</label>
+   <label><input type="checkbox" id="motion"> Walking camera movement</label>
+ </div>
+ <details><summary>How to walk</summary>
+  <p>Use WASD to move or the arrow keys to walk and turn. Hold Shift to jog. Drag to look around. Double-click for mouse capture and press Esc to release it. R faces forward.</p>
+  <p>On touchscreens, steer with the left thumbstick and drag the street to look. To cross, face the other side at the yellow bars and walk straight across on green.</p>
+  <p>Space starts and stops the automatic walk. Drag to override the guided view. M opens the map, V toggles sound, F fills the screen and H hides the controls. Select a view or tap the gold line to change location.</p>
+ </details>
+ <small>Reimagined along the westbound tram route. <a href="./credits.txt" target="_blank" rel="noopener">Credits</a></small>
+</aside>
+</div>
+<div id="status"><div><small>HONG KONG ISLAND &nbsp; / &nbsp; WESTBOUND</small><h1>North Point to Central</h1><div class="rail"><i></i></div><span id="stage" role="status">Preparing the street…</span></div></div>
+</body></html>
+

@@ -1,0 +1,144 @@
+{
+  "paths": {
+    "automatic": {
+      "count": 82818,
+      "missing": 0,
+      "missingExamples": [],
+      "peakHeightDifference": 0.016,
+      "worst": [
+        5097.875,
+        -10.52,
+        0,
+        0.016
+      ],
+      "eye": {
+        "min": 0.54,
+        "below12cm": 0,
+        "near": null
+      },
+      "chest": {
+        "min": 0.54,
+        "below12cm": 0,
+        "near": null
+      }
+    },
+    "verge": {
+      "count": 41410,
+      "missing": 0,
+      "missingExamples": [],
+      "peakHeightDifference": 0.156,
+      "worst": [
+        1732.25,
+        -9.69,
+        -0.15,
+        0.006
+      ],
+      "eye": {
+        "min": 0.01671,
+        "below12cm": 13,
+        "near": [
+          321.5,
+          -9.52,
+          "plants"
+        ]
+      },
+      "chest": {
+        "min": 0.06105,
+        "below12cm": 5,
+        "near": [
+          4321.5,
+          -9.52,
+          "plants"
+        ]
+      }
+    },
+    "shops": {
+      "count": 41410,
+      "missing": 0,
+      "missingExamples": [],
+      "peakHeightDifference": 0.006791,
+      "worst": [
+        4915.5,
+        11.64,
+        -0.143555,
+        -0.136764
+      ],
+      "eye": {
+        "min": 0.339689,
+        "below12cm": 0,
+        "near": [
+          1354.5,
+          -11.64,
+          "shops"
+        ]
+      },
+      "chest": {
+        "min": 0.54,
+        "below12cm": 0,
+        "near": null
+      }
+    },
+    "crossings": {
+      "count": 4225,
+      "missing": 0,
+      "missingExamples": [],
+      "peakHeightDifference": 0.022507,
+      "worst": [
+        5150.5,
+        9.5,
+        0,
+        -0.022507
+      ],
+      "eye": {
+        "min": 0.54,
+        "below12cm": 0,
+        "near": null
+      },
+      "chest": {
+        "min": 0.54,
+        "below12cm": 0,
+        "near": null
+      }
+    }
+  },
+  "samples": 169863,
+  "stats": {
+    "triangles": {
+      "ground": 2267308,
+      "architecture": 2705416,
+      "shops": 3117245,
+      "street": 1487490,
+      "wear": 49149,
+      "billboards": 107944,
+      "plants": 441925,
+      "kiosk": 44474,
+      "landmarks": 369024,
+      "civic": 282762
+    },
+    "eyeChecks": 1380976,
+    "surfaceChecks": 1103663
+  },
+  "scope": {
+    "heights": [
+      1.64,
+      0.95
+    ],
+    "distanceCap": 0.54,
+    "verticalUnits": "metres",
+    "crossSpacing": 0.125,
+    "autoSpacing": 0.125,
+    "edgeSpacing": 0.25,
+    "closestFormat": [
+      "s",
+      "x",
+      "layer"
+    ],
+    "heightFormat": [
+      "s",
+      "x",
+      "target",
+      "top"
+    ]
+  },
+  "errors": []
+}

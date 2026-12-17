@@ -1,0 +1,67 @@
+ISLAND WESTBOUND
+North Point to Central    北角至中環
+
+A first-person interpretation of a contemporary summer afternoon on Hong Kong Island. The 5.176 km route follows the westbound tram corridor. Track bends, intersections, plots, building heights, shop tenants, advertisements, vehicles and signals are modelled for this experience. The walk is not a survey or a navigation aid.
+
+ROUTE AND STREET REFERENCES
+
+Transport Department, Government of the Hong Kong Special Administrative Region
+General Transit Feed Specification stop coordinates
+https://static.data.gov.hk/td/pt-headway-en/gtfs.zip
+Tram stop sequence
+https://static.data.gov.hk/td/routes-fares-xml/RSTOP_TRAM.xml
+Tramway schedules and streets
+https://www.td.gov.hk/filemanager/en/content_13/GN_Tramway%20Ordinance_Eng_revised.pdf
+
+Hong Kong Tramways, westbound tram route and station numbers
+https://hktramways.com/images/googleMap/HK-tram-route-map-WB.pdf
+North Point and King’s Road
+https://www.locationscout.net/hong-kong/33813-kings-rd-north-point
+Hong Kong Tourism Board, Yee Wo Street and Causeway Bay
+https://www.discoverhongkong.com/content/dam/dhk/intl/explore/nightlife/the-ultimate-midweek-party/yee-wo-street-960x720.jpg
+https://www.discoverhongkong.com/content/dam/dhk/intl/explore/shopping/shopping-map-in-cwb/shopping-in-cwb-header-4-3.jpg
+Court of Final Appeal, Des Voeux Road elevation
+https://www.hkcfa.hk/filemanager/gallery/15/14%20View%20from%20Des%20Voeux%20Road%20Central.jpg
+Pei Cobb Freed & Partners, Bank of China Tower
+https://pcfarchitects.com/projects/bank-of-china-tower/
+Rating and Valuation Department, Names of Buildings, Chung Wui Apartments
+https://www.rvd.gov.hk/doc/en/urban.pdf#page=75
+
+MODELS, LIGHT AND SOUND
+
+Building masses, street props, vehicles and greenery are built from geometry. Facades, advertising and other surface maps use a mixture of code, drawing and original generated graphics. The newspaper photographs are captures of this scene. Reference street photographs informed modelling and look development. The experience includes no street-view panoramas. All shop displays and advertising are illustrative. Trademarks belong to their respective owners. No affiliation is implied.
+
+Pedestrian meshes, apparel, textures and skeleton data derived from the MakeHuman community’s CC0 system assets. This project supplies new joint animation, garment treatment, shading and the WebGL crowd renderer.
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md
+
+Sky light from Kloofendal 48d Partly Cloudy (Pure Sky), Poly Haven, CC0. Greg Zaal and Jarod Guest.
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+47,520 HDR irradiance samples were captured twice from the static scene and convolved into second-order spherical harmonics. Near-field occlusion and colour transfer, glossy environment probes, lighting, animation and exposure run in the browser. The soundscape is synthesized locally with Web Audio.
+
+The source project includes additional production and reference notes.
+
+THREE.JS
+
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
