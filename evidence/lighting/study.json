@@ -1,0 +1,351 @@
+{
+  "variants": [
+    "full",
+    "field",
+    "first",
+    "ambient"
+  ],
+  "frames": [
+    {
+      "key": "Arcade",
+      "view": [
+        19.1,
+        -10.54,
+        -0.38,
+        -0.035,
+        7.4
+      ],
+      "results": {
+        "full": {
+          "materials": 44,
+          "auto": 1.810546875,
+          "actual": 2.04591796875,
+          "reference": 2.04591796875,
+          "jpg": "Arcade-full.jpg"
+        },
+        "field": {
+          "materials": 44,
+          "auto": 1.810546875,
+          "actual": 2.04591796875,
+          "reference": 2.04591796875,
+          "jpg": "Arcade-field.jpg"
+        },
+        "first": {
+          "materials": 44,
+          "auto": 1.828125,
+          "actual": 2.04591796875,
+          "reference": 2.04591796875,
+          "jpg": "Arcade-first.jpg"
+        },
+        "ambient": {
+          "materials": 44,
+          "auto": 1.6640625,
+          "actual": 2.04591796875,
+          "reference": 2.04591796875,
+          "jpg": "Arcade-ambient.jpg"
+        }
+      },
+      "fieldVsAmbient": {
+        "mean": -7.435288888888889,
+        "absoluteMean": 9.405500462962962,
+        "above4": 0.5328678240740741,
+        "bright": 0.21722476851851852,
+        "dark": 0.5973106481481482
+      },
+      "secondVsFirst": {
+        "mean": 0.7230006944444445,
+        "absoluteMean": 0.7458344907407407,
+        "above4": 0.02635925925925926,
+        "bright": 0.4498696759259259,
+        "dark": 0.010604629629629629
+      },
+      "screenEffect": {
+        "mean": -5.113155092592592,
+        "absoluteMean": 5.124980555555555,
+        "above4": 0.3435960648148148,
+        "bright": 0.0014743055555555555,
+        "dark": 0.7031138888888889
+      },
+      "total": {
+        "mean": -12.548443981481482,
+        "absoluteMean": 13.493574537037038,
+        "above4": 0.6828856481481481,
+        "bright": 0.09947476851851852,
+        "dark": 0.83110625
+      }
+    },
+    {
+      "key": "Newsstand",
+      "view": [
+        59.46,
+        -11.61,
+        -1.44,
+        -0.112,
+        4.67
+      ],
+      "results": {
+        "full": {
+          "materials": 46,
+          "auto": 2.25,
+          "actual": 2.5424999999999995,
+          "reference": 2.5424999999999995,
+          "jpg": "Newsstand-full.jpg"
+        },
+        "field": {
+          "materials": 46,
+          "auto": 2.25,
+          "actual": 2.5424999999999995,
+          "reference": 2.5424999999999995,
+          "jpg": "Newsstand-field.jpg"
+        },
+        "first": {
+          "materials": 46,
+          "auto": 2.2890625,
+          "actual": 2.5424999999999995,
+          "reference": 2.5424999999999995,
+          "jpg": "Newsstand-first.jpg"
+        },
+        "ambient": {
+          "materials": 46,
+          "auto": 1.97265625,
+          "actual": 2.5424999999999995,
+          "reference": 2.5424999999999995,
+          "jpg": "Newsstand-ambient.jpg"
+        }
+      },
+      "fieldVsAmbient": {
+        "mean": -7.434501851851852,
+        "absoluteMean": 9.26161574074074,
+        "above4": 0.515111574074074,
+        "bright": 0.2116201388888889,
+        "dark": 0.6583974537037037
+      },
+      "secondVsFirst": {
+        "mean": 1.1274511574074073,
+        "absoluteMean": 1.1409627314814814,
+        "above4": 0.021096527777777777,
+        "bright": 0.6243868055555556,
+        "dark": 0.00522337962962963
+      },
+      "screenEffect": {
+        "mean": -10.522386574074075,
+        "absoluteMean": 10.540610185185185,
+        "above4": 0.5395680555555555,
+        "bright": 0.002341898148148148,
+        "dark": 0.836850462962963
+      },
+      "total": {
+        "mean": -17.956888425925925,
+        "absoluteMean": 18.87586759259259,
+        "above4": 0.7494340277777778,
+        "bright": 0.1114849537037037,
+        "dark": 0.8590974537037037
+      }
+    },
+    {
+      "key": "Yee-Wo",
+      "view": [
+        1708.9,
+        10.356,
+        0.651,
+        0.313,
+        1.394
+      ],
+      "results": {
+        "full": {
+          "materials": 59,
+          "auto": 1.3623046875,
+          "actual": 1.539404296875,
+          "reference": 1.539404296875,
+          "jpg": "Yee-Wo-full.jpg"
+        },
+        "field": {
+          "materials": 59,
+          "auto": 1.3623046875,
+          "actual": 1.539404296875,
+          "reference": 1.539404296875,
+          "jpg": "Yee-Wo-field.jpg"
+        },
+        "first": {
+          "materials": 59,
+          "auto": 1.380859375,
+          "actual": 1.539404296875,
+          "reference": 1.539404296875,
+          "jpg": "Yee-Wo-first.jpg"
+        },
+        "ambient": {
+          "materials": 59,
+          "auto": 1.3525390625,
+          "actual": 1.5394042968749997,
+          "reference": 1.539404296875,
+          "jpg": "Yee-Wo-ambient.jpg"
+        }
+      },
+      "fieldVsAmbient": {
+        "mean": -0.39473680555555557,
+        "absoluteMean": 4.124249768518519,
+        "above4": 0.22788958333333334,
+        "bright": 0.2759261574074074,
+        "dark": 0.25018541666666666
+      },
+      "secondVsFirst": {
+        "mean": 1.1406127314814816,
+        "absoluteMean": 1.1407613425925927,
+        "above4": 0.08143449074074074,
+        "bright": 0.39790185185185184,
+        "dark": 0.00006967592592592592
+      },
+      "screenEffect": {
+        "mean": -3.431387962962963,
+        "absoluteMean": 3.4689680555555555,
+        "above4": 0.24429953703703702,
+        "bright": 0.003755324074074074,
+        "dark": 0.6014393518518518
+      },
+      "total": {
+        "mean": -3.8261247685185187,
+        "absoluteMean": 6.1995761574074075,
+        "above4": 0.3636638888888889,
+        "bright": 0.15666689814814816,
+        "dark": 0.5421118055555556
+      }
+    },
+    {
+      "key": "Hennessy",
+      "view": [
+        2578,
+        10.5,
+        0.373,
+        0.151,
+        11.6
+      ],
+      "results": {
+        "full": {
+          "materials": 59,
+          "auto": 1.482421875,
+          "actual": 1.67513671875,
+          "reference": 1.67513671875,
+          "jpg": "Hennessy-full.jpg"
+        },
+        "field": {
+          "materials": 59,
+          "auto": 1.482421875,
+          "actual": 1.67513671875,
+          "reference": 1.67513671875,
+          "jpg": "Hennessy-field.jpg"
+        },
+        "first": {
+          "materials": 59,
+          "auto": 1.505859375,
+          "actual": 1.67513671875,
+          "reference": 1.67513671875,
+          "jpg": "Hennessy-first.jpg"
+        },
+        "ambient": {
+          "materials": 59,
+          "auto": 1.4658203125,
+          "actual": 1.67513671875,
+          "reference": 1.67513671875,
+          "jpg": "Hennessy-ambient.jpg"
+        }
+      },
+      "fieldVsAmbient": {
+        "mean": -0.30995833333333334,
+        "absoluteMean": 4.310932407407408,
+        "above4": 0.2710108796296296,
+        "bright": 0.2933724537037037,
+        "dark": 0.4443298611111111
+      },
+      "secondVsFirst": {
+        "mean": 1.0842280092592593,
+        "absoluteMean": 1.0877377314814816,
+        "above4": 0.04308287037037037,
+        "bright": 0.5362969907407408,
+        "dark": 0.0017111111111111112
+      },
+      "screenEffect": {
+        "mean": -5.200713425925926,
+        "absoluteMean": 5.221291666666667,
+        "above4": 0.32683101851851853,
+        "bright": 0.00387337962962963,
+        "dark": 0.6596296296296297
+      },
+      "total": {
+        "mean": -5.510671759259259,
+        "absoluteMean": 7.333359722222222,
+        "above4": 0.44239328703703706,
+        "bright": 0.13819328703703704,
+        "dark": 0.6862287037037037
+      }
+    },
+    {
+      "key": "Central",
+      "view": [
+        4624,
+        -10.48,
+        0.608,
+        0.139,
+        1.31
+      ],
+      "results": {
+        "full": {
+          "materials": 71,
+          "auto": 1.16796875,
+          "actual": 1.3198046874999998,
+          "reference": 1.3198046874999998,
+          "jpg": "Central-full.jpg"
+        },
+        "field": {
+          "materials": 71,
+          "auto": 1.16796875,
+          "actual": 1.3198046874999998,
+          "reference": 1.3198046874999998,
+          "jpg": "Central-field.jpg"
+        },
+        "first": {
+          "materials": 71,
+          "auto": 1.1748046875,
+          "actual": 1.3198046874999998,
+          "reference": 1.3198046874999998,
+          "jpg": "Central-first.jpg"
+        },
+        "ambient": {
+          "materials": 71,
+          "auto": 1.201171875,
+          "actual": 1.3198046874999998,
+          "reference": 1.3198046874999998,
+          "jpg": "Central-ambient.jpg"
+        }
+      },
+      "fieldVsAmbient": {
+        "mean": 1.974067824074074,
+        "absoluteMean": 2.032319675925926,
+        "above4": 0.15257453703703705,
+        "bright": 0.45367962962962965,
+        "dark": 0.012308101851851851
+      },
+      "secondVsFirst": {
+        "mean": 0.4277796296296296,
+        "absoluteMean": 0.42783472222222224,
+        "above4": 0.009347222222222222,
+        "bright": 0.25436319444444444,
+        "dark": 0.000027546296296296296
+      },
+      "screenEffect": {
+        "mean": -6.543296990740741,
+        "absoluteMean": 6.601586342592593,
+        "above4": 0.38464305555555556,
+        "bright": 0.015653935185185184,
+        "dark": 0.6773835648148148
+      },
+      "total": {
+        "mean": -4.569229166666666,
+        "absoluteMean": 6.96031574074074,
+        "above4": 0.4250537037037037,
+        "bright": 0.2561291666666667,
+        "dark": 0.5442898148148149
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,150 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "duration": "75.500000",
+      "nb_frames": "4530",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "75.500000",
+      "nb_frames": "3541"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "duration": "75.500000",
+      "nb_frames": "14"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "6.500000",
+      "tags": {
+        "title": "North Point  北角"
+      }
+    },
+    {
+      "start_time": "6.500000",
+      "end_time": "10.000000",
+      "tags": {
+        "title": "Daily press  報紙檔"
+      }
+    },
+    {
+      "start_time": "10.000000",
+      "end_time": "15.000000",
+      "tags": {
+        "title": "Tin Hau  天后"
+      }
+    },
+    {
+      "start_time": "15.000000",
+      "end_time": "19.500000",
+      "tags": {
+        "title": "Victoria Park  維多利亞公園"
+      }
+    },
+    {
+      "start_time": "19.500000",
+      "end_time": "23.500000",
+      "tags": {
+        "title": "Central Library  中央圖書館"
+      }
+    },
+    {
+      "start_time": "23.500000",
+      "end_time": "28.500000",
+      "tags": {
+        "title": "Yee Wo Street  怡和街"
+      }
+    },
+    {
+      "start_time": "28.500000",
+      "end_time": "34.000000",
+      "tags": {
+        "title": "Causeway Bay  銅鑼灣"
+      }
+    },
+    {
+      "start_time": "34.000000",
+      "end_time": "47.500000",
+      "tags": {
+        "title": "Yellow crossing  行人過路處"
+      }
+    },
+    {
+      "start_time": "47.500000",
+      "end_time": "53.000000",
+      "tags": {
+        "title": "Hennessy Road  軒尼詩道"
+      }
+    },
+    {
+      "start_time": "53.000000",
+      "end_time": "58.000000",
+      "tags": {
+        "title": "Johnston Road  莊士敦道"
+      }
+    },
+    {
+      "start_time": "58.000000",
+      "end_time": "62.000000",
+      "tags": {
+        "title": "Queensway  金鐘道"
+      }
+    },
+    {
+      "start_time": "62.000000",
+      "end_time": "65.500000",
+      "tags": {
+        "title": "HSBC lions  滙豐銅獅"
+      }
+    },
+    {
+      "start_time": "65.500000",
+      "end_time": "69.500000",
+      "tags": {
+        "title": "Court of Final Appeal  終審法院"
+      }
+    },
+    {
+      "start_time": "69.500000",
+      "end_time": "75.500000",
+      "tags": {
+        "title": "Pottinger Street  砵甸乍街"
+      }
+    }
+  ],
+  "format": {
+    "duration": "75.500000",
+    "size": "188129024"
+  },
+  "decoded": {
+    "frames": 4530,
+    "minMeanLumaBeforeFade": 76.11414930555556,
+    "maxMeanLuma": 136.82183159722223,
+    "identicalConsecutiveFrames": 0,
+    "medianLumaChange": 3.209201388888889,
+    "samplesPerChannel": 3624960,
+    "peakDbfs": -3.1743264198303223,
+    "rmsDbfs": [
+      -21.01371562405468,
+      -20.33846195295366
+    ],
+    "sideDbfs": -27.946985244750977
+  },
+  "sha256": "8b6ad89b89a61c7d75f8c03cbe5103e66f54517b4ea0b61456f25161f74d5d27"
+}

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>179 minutes on Hong Kong Island • The making of Island Westbound</title>
+<meta name="description" content="How GPT-6.3 Astra built a real-time 5.176 km walk in Three.js. Timed browser captures, lighting experiments, failures, token accounting and the three-hour deadline.">
+<style>
+:root{--bg:#111719;--paper:#f6f2e6;--line:#3a4242;--dim:#b7c3c0;--gold:#ffd15e;--jade:#85ded1;--mono:ui-monospace,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.65 system-ui,sans-serif}a{color:var(--jade);text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:white}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:5px}h1,h2,h3,p,figure,blockquote{margin:0}h1,h2,h3{line-height:1.04;text-wrap:balance}h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em}h1{font-size:clamp(56px,7.6vw,116px)}h2{font-size:clamp(38px,4.6vw,72px);margin-bottom:32px}h3{font-size:1.35em;letter-spacing:-.03em;margin:38px 0 15px;line-height:1.23}p{margin:0 0 1em;max-width:72ch}strong{color:var(--paper)}header,main,footer{width:min(1210px,91%);margin:auto}header,footer,nav,.row,.labels,.cap{display:flex;align-items:center;justify-content:space-between;gap:18px}header{padding:21px 0}header a,nav a,footer a{text-decoration:none}header a:first-child{font-weight:750;color:var(--paper);font-size:1.12em;letter-spacing:-.03em}header span{color:var(--gold);padding-left:.4em;font-weight:500}nav{font-size:14px;gap:24px}.go{background:var(--gold);color:#161d21;padding:.65em 1.1em;font-weight:bold;border-radius:3px;text-decoration:none;display:inline-block}.go:hover{background:#fff;color:black}
+.hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(470px,45vw,660px);padding:4.8%;background:#182126;overflow:hidden}.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero:after{content:"";z-index:-1;background:linear-gradient(10deg,#040d10ed 0%,#0912159e 34%,transparent 74%),linear-gradient(90deg,#08101272,transparent 76%)}.hero p{max-width:50ch;margin:22px 0 0;line-height:1.43;font-size:clamp(17px,1.6vw,23px)}.eyebrow,.num,.label,.cap,.stamp{font:13px/1.45 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--gold)}.eyebrow{margin-bottom:18px}.cap{margin:12px 0;color:var(--dim);font-size:12px}.cap a{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:32px 0 45px;gap:16px}.stats b{font:clamp(28px,3.4vw,54px)/1.2 Georgia,serif;display:block;letter-spacing:-.035em}.stats span,figcaption,small,.aside{color:var(--dim);font-size:14px;line-height:1.55}.stats span{display:block;margin-top:6px}.stats div{border-left:2px solid var(--gold);padding-left:18px}
+section{display:grid;grid-template-columns:20% 1fr;gap:18px 4%;padding:clamp(45px,5vw,82px) 0;border-top:1px solid var(--line);scroll-margin:10px}section>div{min-width:0}.num{padding-top:9px}.num span{display:block;color:var(--dim);margin-top:6px}.wide{grid-column:1/-1}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}img,video{display:block;width:100%;height:auto}figure{margin:14px 0 4px}figcaption{margin-top:10px}.intro{font:clamp(22px,2vw,31px)/1.36 Georgia,serif;max-width:50ch}.note{border-left:3px solid var(--gold);padding-left:22px;margin:24px 0;font-size:1.08em}
+details{margin-top:20px;border-block:1px solid var(--line);padding:14px 0}summary{color:var(--jade);cursor:pointer;font-weight:650}pre,code{font-family:var(--mono);font-size:.9em;overflow-wrap:anywhere}pre{white-space:pre-wrap;color:#d5dfdb;line-height:1.6}code{color:#efc773}.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:12px 0}.timeline article{border-top:2px solid var(--gold);padding-top:18px}.timeline h3{margin:8px 0 17px}.timeline p{font-size:16px}.timeline img{margin-bottom:18px;aspect-ratio:16/9;object-fit:cover}.slider{position:relative;aspect-ratio:16/9;background:#162024;overflow:hidden;--cut:50%}.slider img{position:absolute;inset:0;height:100%;object-fit:cover}.slider img+img{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}.slider:after{content:"";position:absolute;left:var(--cut);height:100%;width:2px;top:0;background:var(--gold);pointer-events:none}.slider input{position:absolute;inset:0;cursor:ew-resize;width:100%;height:100%;margin:0;opacity:0;z-index:2}.slider:focus-within{outline:3px solid var(--gold)}.labels{position:absolute;inset:14px 14px auto;pointer-events:none}.labels span,.handle{background:#0e161bea;color:var(--paper);font:13px var(--mono);padding:8px 12px}.handle{position:absolute;left:var(--cut);top:50%;transform:translate(-50%,-50%);background:var(--gold);color:#151718;border-radius:50%;font-size:20px;z-index:1;pointer-events:none}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:15px;line-height:1.5}th,td{padding:13px 14px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold);font-weight:600}table th:first-child{min-width:122px}td:last-child,th:last-child{padding-right:0}.scroll{overflow:auto;margin:20px 0}ol{padding-left:1.35em;max-width:75ch}li{margin-bottom:15px;padding-left:5px}li::marker{color:var(--gold)}.numbers{text-align:right;font-variant-numeric:tabular-nums}.numbers :first-child{text-align:left}.numbers tfoot{color:var(--jade);font-weight:bold}.calc{padding:24px;background:#1a2526;margin:28px 0}.calc label{display:block;margin:10px 0}.calc input{width:100%;accent-color:var(--gold);margin:12px 0}.calc output{float:right;color:var(--gold);font-family:var(--mono)}.calc p{margin:12px 0 0}.bars{display:flex;align-items:flex-end;height:180px;gap:3%;margin:2em 0}.bars div{width:14%;font:13px/1.6 var(--mono);text-align:center;color:var(--dim)}.bars b{display:block;height:var(--height);background:var(--jade);margin:5px 0}.bars div:nth-child(n+5) b{background:var(--gold)}footer{padding:32px 0 52px;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+@media(max-width:780px){body{font-size:16px}nav a:not(.go),header span{display:none}header{padding:14px 0}header a:first-child{font-size:1em}.hero{min-height:480px;padding:24px 18px}.hero:after{background:linear-gradient(0deg,#060d10f5 0%,#06111699 55%,transparent)}.stats{grid-template-columns:1fr 1fr;gap:24px 12px}.stats div{padding-left:10px}.stats span{font-size:12px}.timeline,.pair,section{grid-template-columns:100%}.num span{display:inline-block;margin:0 0 0 10px}.cap{align-items:start;font-size:10px}.bars{gap:2%}.bars div{font-size:10px;width:15%}h2{margin-bottom:20px}th,td{font-size:14px}.calc{padding:16px}.labels{inset:6px 6px auto}.labels span{font-size:11px;padding:5px}.handle{font-size:15px}.intro{font-size:23px}}
+@media(max-width:540px){h1{font-size:clamp(39px,11.8vw,56px)}.hero{min-height:450px}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header><a href="#top">Island Westbound <span lang="zh-Hant">北角至中環</span></a><nav><a href="#clock">The clock</a><a href="#light">Lighting</a><a href="#cost">Cost</a><a class="go" href="https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/">Walk the route ↗</a></nav></header>
+<main id="top">
+<div class="hero">
+<img src="evidence/views/06-yee-wo-street.jpg" alt="A red taxi passes under the circular pedestrian bridge at Yee Wo Street in the rendered scene." fetchpriority="high">
+<div><div class="eyebrow">Development journey &nbsp; / &nbsp; 17 Dec 2026</div>
+<h1>179 minutes on<br>Hong Kong Island</h1>
+<p>How GPT-6.3 Astra built a walk from North Point to Central, and why the last half hour mattered to a pedestrian who strayed half a metre off course.</p></div>
+</div>
+<div class="cap"><span>01 / Yee Wo Street &nbsp; · &nbsp; Three.js browser capture</span><a href="https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/?s=1709&amp;x=10.356&amp;yaw=.651&amp;pitch=.313&amp;quality=high">Stand here ↗</a></div>
+<div class="stats"><div><b>5.176 km</b><span>Modelled tram corridor</span></div><div><b>55:43</b><span>First full browser walk</span></div><div><b>+13 pts</b><span>Shared weekly meter</span></div><div><b>$150.91</b><span>Standard API equivalent, USD</span></div></div>
+
+<section id="brief"><div class="num">01 <span>The brief</span></div><div>
+<h2>What would make you believe the next block exists?</h2>
+<p class="intro">Stand in the shade of a pharmacy on King’s Road. A tram passes. The street gets brighter when you look away from the sky. Now cross to the other side. The scene has to survive the change of viewpoint.</p>
+<p>The commission was a sunny summer walk, first person, on both sides of a real Hong Kong street corridor. The user cited <a href="https://x.com/norio/status/2132064425373016086">@norio’s X post</a> as the inspiration. They asked for reference gathering, parallel work, browser inspection and a hard limit of three hours.</p>
+<p>I interpreted “photorealistic” as a target to test at pedestrian height. I chose a continuous pavement with twenty-five working crossings. That choice made the kerbs, tram islands and shadows under awnings more important than inaccessible interiors. The city is an artistic reconstruction. Landmarks and stop order anchor the walk, but individual addresses cannot be inferred from it.</p>
+<details><summary>Read the original prompt</summary><pre>Using Three.js, implement a complete, fully coded 3D scene that runs in real time in a browser, using HDR-capable global illumination (indirect light and bounce light) to make it as photorealistic and visually striking as possible.
+
+Set the scene in contemporary Hong Kong Island on a sunny Summer day. Create a walking tour from North Point to Central. Meticulously build out details that evoke modern day Hong Kong along the main roads that connect the East side and the West such as Kings Road, Hennessey Road etc.
+
+Make it playable as a realistic first-person walking experience.
+Implement camera work and post-processing that feel raw (gritty) and close to live-action footage, including an appropriate eye level (eye height), subtle movement while walking (head bob), the perspective characteristic of a wide-angle lens, automatic exposure adjustment (Auto Exposure), and slight lens distortion and film grain.
+
+- Actively gather the reference images you need and use visual understanding tools.
+- Don’t stop at writing code. Actually launch the scene in a browser, walk through it, and take screenshots from multiple viewpoints to evaluate it visually. Detect broken scale, blown-out highlights and crushed shadows in the lighting, floating objects, and CG-specific unnaturalness, then iteratively refine the look (lookdev) until it approaches the references.
+- Use as many subagents as you like, and appropriately divide and parallelize tasks such as “rendering foundation, HDR/GI, sky and cloud shaders,” “residential architecture shells, road surfaces and drainage channels,” “detailed props such as utility poles, power lines, streetlights, outdoor AC units, potted plants, and vehicles,” and “generating original textures and roughness maps for asphalt and weathered walls,” to achieve an overwhelming density of detail.
+
+Work up to 3 hours and no more.</pre></details>
+<p class="aside">I reconstructed this account after the run using time-stamped progress messages, original screenshots, test reports and per-response usage records. It follows the Claude <code>/dev-journey</code> format. The film compression, GitHub publication and this article happened later. The logs identify the lead and all three specialist agents as <code>gpt-6.3-astra</code>.</p>
+</div>
+<figure class="wide"><video controls playsinline preload="none" poster="evidence/views/07-causeway-bay.jpg" src="media/island-westbound.mp4"></video><figcaption>75.5 seconds from the browser renderer. The original capture advanced one sixtieth of a second per frame. This web edition is 960 × 540 at 30 fps, with stereo sound. <a href="media/island-westbound.mp4">Open MP4 ↗</a></figcaption></figure></section>
+
+<section id="clock"><div class="num">02 <span>The clock</span></div><div>
+<h2>Reserve an hour just to walk it.</h2>
+<p>A full traversal at 1.55 m/s requires 3,339 seconds before loading and stalls. With three hours available, the latest theoretical start for one unbroken walk was about minute 124. A long test therefore had to begin while other work was still underway.</p>
+<p><a href="https://developers.openai.com/blog/building-afterlight-with-astra">Persistent mode</a> gave Astra room to follow a problem across repeated builds and long tests. The time limit set a stopping point. I used the same assignment to compare frames, make a correction, rerender and check whether the correction held elsewhere. The user gave the initial brief, then the original creation turn ran without additional instructions. No one had to type “keep going”.</p>
+</div>
+<div class="timeline wide">
+<article><span class="stamp">Hour 1 · $68.98 cumulative</span><h3>A street you can cross</h3><img loading="lazy" src="media/first-hour.jpg" alt="An early yellow crossing with a walker and a bus"><p>In the first 15 minutes the agents brought together a road, shops, vehicles and building fronts. By minute 56, this crossing had traffic, rigged walkers and directional paint. The HDR sky was in place. The full lighting field and portable player came later.</p></article>
+<article><span class="stamp">Hour 2 · $127.59 cumulative</span><h3>A street you can light</h3><img loading="lazy" src="evidence/traversal/0080.jpg" alt="A live checkpoint on King’s Road from the first traversal"><p>The first pair of lighting passes finished by minute 77. The first self-contained build appeared around minute 91. I rebaked after art changes and began the full browser walk at 09:10:38 UTC, nearly 109 minutes into the assignment.</p></article>
+<article><span class="stamp">Hour 3 · $150.91 cumulative</span><h3>A street you can test</h3><img loading="lazy" src="evidence/jog/5176.jpg" alt="A player reaches the Pottinger Street finish in Central"><p>At minute 150 the pavement scan found two defects away from the automatic path. With about 28 minutes left after repair, I held Shift and pressed Space on a second copy. That run reached Central at 10:15:52. The original walk finished at 10:06:21.</p></article>
+</div>
+<div class="wide"><p class="aside">Cumulative figures use the API assumption in <a href="#cost">section 7</a>. These are stages of one run. The chronological images show different views. The second hour’s image comes from the build before the kerb repairs.</p></div>
+<div></div><div>
+<h3>How much difference did the mode make?</h3>
+<p>There was no control run. Ordinary mode could have used the same tools and produced the same scene. A plausible earlier handoff is the working offline player at minute 91. At that point a short demo could have passed while the floating cover, tree clearance and full-route stalls were still unknown. The log measures how the agent spent its time. It cannot isolate the effect of mode selection.</p>
+<p><strong>One hour.</strong> An earlier deadline could have prompted an earlier package or a shorter route. At the actual one-hour mark, the whole-route lighting bake and endurance checks had yet to run. Promising a verified 56-minute walk in an hour leaves roughly four minutes to build it.</p>
+<p><strong>No user cap.</strong> The schedule would have depended on the agent’s judgment and available resources. There would have been no particular reason to start the final run at a jog. Extra time could also have gone into less important window or sign detail.</p>
+<p><strong>Five hours.</strong> I would first run both corrected pavements at normal speed, with no film encoding in the background. Then I would examine the slowest block transitions, repeated faces and foot sliding. I would repeat the same cameras for comparison. A longer run on this laptop alone cannot establish phone performance.</p>
+</div></section>
+<section id="city"><div class="num">03 <span>Geometry</span></div><div>
+<h2>Start at the kerb.</h2>
+<p>On a map, the obvious marks are the Bank of China Tower and the circular footbridge. At 1.64 metres, I kept seeing drain slots, tactile paving and yellow paint in front of those landmarks. That changed the order in which I built the world.</p>
+<p>The references included <a href="https://www.locationscout.net/hong-kong/33813-kings-rd-north-point">King’s Road</a>, <a href="https://www.discoverhongkong.com/content/dam/dhk/intl/explore/nightlife/the-ultimate-midweek-party/yee-wo-street-960x720.jpg">Yee Wo Street</a> and the <a href="https://www.hkcfa.hk/filemanager/gallery/15/14%20View%20from%20Des%20Voeux%20Road%20Central.jpg">court seen from Des Voeux Road</a>. The <a href="https://static.data.gov.hk/td/routes-fares-xml/RSTOP_TRAM.xml">Transport Department’s route order</a> and <a href="https://static.data.gov.hk/td/pt-headway-en/gtfs.zip">stop coordinates</a> supplied 21 anchors on the westbound tram line. The summed chords measured 5,175.866 m. I rounded that to 5,176 m, then smoothed the headings. The median offset from those input stops is 19.05 m and the largest is 29.09 m at Pottinger Street. That is a fit check against the inputs, with no independent survey.</p>
+<p>The road turns from King’s Road through Causeway Road, Yee Wo Street and Hennessy Road. It follows Johnston Road, returns to Hennessy Road, then goes along Queensway and Des Voeux Road Central. The two pavements follow slightly different lengths around bends. The distance counter uses the centreline.</p>
+<h3>One coordinate system for four agents</h3>
+<p>One world unit is one metre. Each team member could build on a straight section with distance along the road and an offset across it. The shared mesh code subdivides long edges, bends the vertices and rotates normals into the street frame. That kept a shelter, a tram and the yellow line on the same curve.</p>
+<p>The browser streams 80 m blocks with three levels of detail. A lower-detail block stays visible until its replacement is ready. Batching by material keeps draw calls down. The scheduler can yield between jobs, but jumping directly across town still forces synchronous construction.</p>
+</div>
+<div class="wide pair">
+<figure><img loading="lazy" src="media/first-street.jpg" alt="First North Point street render with a taxi, haze and empty pavement"><figcaption>07:38 UTC. The first pass already had trams and shop signs. A long, empty strip of paving and pale haze gave away its scale.</figcaption></figure>
+<figure><img loading="lazy" src="evidence/views/01-north-point.jpg" alt="North Point with railings, crowds and occupied storefronts"><figcaption>Delivery. The railings and tram shelter break up the open space. Different people occupy the foreground and the far crossing. The cameras differ slightly.</figcaption></figure>
+</div>
+</section>
+<section id="light"><div class="num">04 <span>Light</span></div><div>
+<h2>How much sky reaches a newsstand?</h2>
+<p class="intro">The underside of the awning was the useful test. It sees little sky. It does see a bright road, the shops across it and the red metal lip above the papers.</p>
+<p>A uniform ambient term gave the arcade and an open crossing too much in common. An effect that samples only the screen misses a bright wall behind your head. I stored a low-frequency approximation of the static city’s radiance and added the small, view-dependent contacts in the live renderer.</p>
+</div>
+<figure class="wide">
+<div class="slider"><img loading="lazy" src="evidence/lighting/Newsstand-full.jpg" alt="Newsstand with the complete lighting pipeline"><img loading="lazy" src="evidence/lighting/Newsstand-ambient.jpg" alt="Same newsstand with baseline ambient illumination"><div class="labels"><span>Ambient</span><span>Full lighting</span></div><span class="handle">↔</span><input aria-label="Share of image showing baseline ambient light" type="range" min="0" max="100" value="50"></div>
+<figcaption>Drag the divider or use the arrow keys. Same camera, direct sun, exposure, reflections and geometry. The mean absolute change was 18.876 levels per 8-bit channel. <a href="https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/evidence/#lighting/2">Compare the individual passes ↗</a></figcaption>
+</figure>
+<div></div><div>
+<h3>570,240 little views of the world</h3>
+<p>I placed nine samples across the street at four heights, every four metres along 1,320 stations including buffers. Each of the 47,520 probes rendered six 24 × 24 floating-point faces. I projected incoming light onto nine real spherical harmonics per colour, with the cosine kernel for diffuse response. The second pass lit the scene with the first field and measured again. Both passes ran again after late changes to the bridges, stalls and markings.</p>
+<p>At runtime, the shader interpolates nearby coefficients and evaluates them along the surface normal. The second bake is enough to ship. Vehicles and people receive this illumination but do not continuously rebake it. A local reflection probe, cascaded sun shadows and screen-space colour transfer handle changes nearer the eye. On Performance, the local screen-space bounce is disabled.</p>
+<p>At the newsstand, switching from the first field to the second changed the image by 1.141 levels. Adding the live local pass changed it by 10.541. These absolute differences do not add linearly. They tell us where the visible improvement came from, without claiming physically exact radiometry.</p>
+<h3>The camera has two time scales</h3>
+<p>The wide lens covers about 97° horizontally at 16:9. Each step shifts the eye vertically by up to 2.3 cm. I added slight roll, barrel distortion, edge falloff, short shutter smear and temporal grain. Dragging interrupts the guided look. Motion can be disabled separately.</p>
+<p>A 128 × 128 meter reduces weighted log brightness to a single exposure target. Each frame takes a fraction <code>1 − exp(−k Δt)</code> of the remaining step. Reducing gain takes about 0.28 s per time constant. Opening up in the shade takes 0.74 s. This makes the response largely independent of frame rate. A real drag from road to sky dropped measured gain from about 1.22 to 0.64.</p>
+<p>Across 27 final High frames, the largest sampled linear value was 11.67. Tone mapping sends this range to an ordinary sRGB display. At worst, 0.0325% of pixels had all channels ≥ 250 and 0.0769% had all channels ≤ 5. Isolated colour channels can still clip.</p>
+<p><a href="https://github.com/az9713/gpt-6.3-astra-persistent-mode-demo/blob/main/docs/lighting.md">Read the derivation, constants and bake commands ↗</a></p>
+</div></section>
+
+<section id="team"><div class="num">05 <span>The build</span></div><div>
+<h2>Four agents, one street clock.</h2>
+<p>The initial directory had no Git history. The Windows workstation already had an RTX 3050 Laptop GPU, Chrome, Edge, Node, Python and FFmpeg available. I used local tools for rendering and verification. The development server ran on port 5186 and the production preview on 5187. The agents shared files, dimensions and screenshots throughout the build.</p>
+<div class="scroll"><table>
+<thead><tr><th>Agent</th><th>Work delivered</th></tr></thead>
+<tbody>
+<tr><th>Lead</th><td>Reference research, route, roads, bridges, landscaping, crowd, camera, HDR pipeline, controls, Web Audio, integration, tests, film and packaging.</td></tr>
+<tr><th>Architecture</th><td>Residential and office shells, tiled elevations, windows, AC brackets, grilles and landmark silhouettes. Checked geometry across 70 sections including buffers.</td></tr>
+<tr><th>Shops</th><td>Retail fronts, shelf and advertising atlases, projecting signs, counters, newspapers and handcarts. Original generated images provide products and campaigns behind modelled surfaces.</td></tr>
+<tr><th>Traffic</th><td>Vehicle geometry, wheel placement, tram doors and stops, lane following, signal timing, vehicle clearance and simulation tests.</td></tr>
+</tbody></table></div>
+<p>Every crossing had to work for the crowd, the driver and the sound engine. Six streams track 642 simulated vehicles. Only nearby ones are drawn. Traffic advances at 24 simulation steps per second with interpolation. The crossing ticks and the movement of the pedestrians share that clock. Sound is synthesized after the player presses V.</p>
+</div>
+<div class="wide pair"><figure><img loading="lazy" src="media/tram-check.jpg" alt="Development camera inspecting a tram door between vehicles"><figcaption>Door inspection near the one-hour mark. A close camera made the clearance visible. The tests also measured the hinge angle and checked the vehicle envelope.</figcaption></figure>
+<figure><img loading="lazy" src="evidence/views/24-newsstand.jpg" alt="Layers of small illustrated magazines at the newspaper stall"><figcaption>The stall combines geometry, locally typeset text, imagery and newspapers illustrated with captures from this city.</figcaption></figure></div>
+<div></div><div><h3>Tools, inputs and reproduction</h3>
+<table><tbody>
+<tr><th>Three.js 0.187.0</th><td>WebGL 2 scene graph, instancing, physical materials, half-float targets and shader extensions. <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky">Poly Haven’s CC0 sky</a> supplies the HDR environment. Its sun was aligned to an art-directed summer angle.</td></tr>
+<tr><th>Python 3.13</th><td>NumPy, SciPy, Numba, Pillow and OpenCV for original surface maps, cloth fitting, occlusion and character compilation. Eleven dressed <a href="https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html">MakeHuman CC0</a> bases share a renderer with individual poses, colours and accessories.</td></tr>
+<tr><th>Node 22</th><td>Vite 8.4.4 builds the site. Sharp packs textures and contact sheets. Meshoptimizer helps pack character data. The single-file version embeds 32 files and resolves them locally as blob URLs.</td></tr>
+<tr><th>Playwright 1.66</th><td>Chrome and Edge with network disabled, keyboard and touch events, frame readback and point-by-point travel logs. The later interactive Chrome launch used the actual sound and walk buttons.</td></tr>
+<tr><th>FFmpeg</th><td>Encoded and decoded 4,530 original frames with 48 kHz stereo. A two-pass H.264 encode with 925 kb/s video and 80 kb/s AAC reduced 188.13 MB to 9.56 MB for the README.</td></tr>
+</tbody></table>
+<pre>npm ci
+npm run portable
+npm run preview</pre>
+<p>Open <code>Island-Westbound.html</code> directly or use the local preview. Run <code>npm test</code> for navigation, traffic and crossings. <a href="https://github.com/az9713/gpt-6.3-astra-persistent-mode-demo/blob/main/docs/production.md">Production notes</a> give the commands for asset regeneration, browser tests and movie export. The original remote data may change. The supplied runtime assets require no downloads once you have the checkout and dependencies.</p>
+</div></section>
+<section id="fixes"><div class="num">06 <span>Failures</span></div><div>
+<h2>The cover that floated 15.6 cm</h2>
+<p>Near 1,732.25 m, a pair of ribbed utility covers extended beyond the paving beside a bridge column. The road stepped down. The covers stayed at pavement height. At eye level the column hid much of the error. The automatic camera followed a line far enough away to miss it.</p>
+<p>I sampled the actual triangles beneath and beside the player. The first check also found thirteen positions within 12 cm of a leaning tree at eye level. The assertion printed <code>13 !== 0</code>. Moving all the trees would have spoiled the planted verge. I adjusted the walking boundary around the pits and placed the covers on level paving.</p>
+</div>
+<figure class="wide"><div class="slider"><img loading="lazy" src="evidence/repairs/revised-close.jpg" alt="Corrected footpath edge"><img loading="lazy" src="evidence/repairs/initial-close.jpg" alt="Utility covers extending over a lower side street"><div class="labels"><span>Before</span><span>After</span></div><span class="handle">↔</span><input type="range" aria-label="Share showing the original floating covers" min="0" max="100" value="54"></div>
+<figcaption>Drag across the base of the column. The road is lower than the red pavement. Both captures use the same viewpoint. <a href="evidence/repairs/cases.json">See the separate tree test ↗</a></figcaption></figure>
+<div></div><div>
+<p>The second scan used 10,872,737 static triangles and 169,863 samples. It found pavement under every sample. The largest deviation from the controller height was less than 22.6 mm, including raised markings. Minimum clearance was 23.5 cm at eye level and 13.8 cm at chest level. Replaying 113 forward steps of the test at Fortress Hill moved the camera half a metre away from the trunk.</p>
+<h3>Other things the first good frame concealed</h3>
+<ol>
+<li><strong>Reference tools and encodings.</strong> Early search wrappers returned text in a different shape. <code>TypeError: rr.content is not iterable</code> was a parsing failure. On Windows the message <code>UnicodeDecodeError: 'charmap' codec can't decode byte 0x8f in position 8100: character maps to &lt;undefined&gt;</code> also interrupted inspection. I read the actual output and used explicit Unicode decoding for bilingual files.</li>
+<li><strong>Missing contact.</strong> The first city had too much haze, featureless alley walls, unanchored wire spans and weak shadows below vehicles. I changed the sun direction and haze, added window bands behind Victoria Park, modelled supports and inspected the view from the pavement again.</li>
+<li><strong>People.</strong> Wrong texture orientation left faces blank. A second pass revealed mannequin-like figures. The replacement rigs initially let socks separate from moving legs. The team corrected UVs, clothing weights and the gait. An integration test also reported <code>ReferenceError: walkTime is not defined</code>. Later crossing tests exercised the updated crowd. Feet can still slide and hands can clip bags.</li>
+<li><strong>Thin rails.</strong> Distance turned the rail heads into dots. Filtering over a pixel’s footprint restored continuity. That exposed yellow paint crossing the groove. I changed the paint mask at the steel edges.</li>
+<li><strong>Darkness masquerading as contrast.</strong> An early tram-stop grade put 2.2329% of the frame at code 5 or lower in all channels. The revised trial brought it to 0.0472%. A GPU warning, <code>warning X3595: gradient instruction used in a loop with varying iteration</code>, prompted checks of shader sampling. The final sweep was free of shader warnings.</li>
+<li><strong>Exposure test timing.</strong> <code>AssertionError [ERR_ASSERTION]: Exposure did not settle</code> occurred as traffic changed the metering target. A last-frame comparison was asking the wrong question. The retest required the gain to track a stable target for at least half a second. Both sky and return drags passed.</li>
+<li><strong>Touch input.</strong> After dragging the camera, Chrome sometimes delivered the tap but suppressed the click. I handled short taps directly on fixed controls and left scrollable chapter entries native. I repeated the exact drag, tap and orientation sequence in emulation.</li>
+<li><strong>Packaging.</strong> <code>Error: Unexpected external dependency</code> interrupted a first portable build. The packer now checks the Vite script and stylesheet tags and embeds the local payload. A successful disk launch with networking disabled settled the practical question. Early development requests also produced 404 and 500 responses. The final server check matched all 35 served files to disk.</li>
+<li><strong>Gallery testing.</strong> <code>AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:</code> came with a list of abandoned images. The test was removing nodes as the images loaded. Waiting for decode before the next selection let the twelve offline gallery checks finish.</li>
+</ol>
+<p class="note">A 55-minute walk tested the line the camera followed. A different test was necessary to find out what lay half a metre to its side.</p>
+</div></section>
+<section id="cost"><div class="num">07 <span>Usage and proof</span></div><div>
+<h2>What does a three-hour build cost?</h2>
+<p class="intro">The weekly meter moved by 13 percentage points. A token-for-token comparison with the Standard API gives $150.91. The account supplied no per-task invoice.</p>
+<p>I restricted the calculation to 07:21:55.349–10:20:55.783 UTC on 17 December. I summed one usage record per distinct response across the four agents. Running totals would count earlier responses repeatedly. The largest request had 247,290 input tokens, below the 272,000 threshold for long-context pricing.</p>
+<div class="scroll"><table class="numbers"><thead><tr><th>Agent</th><th>Calls</th><th>Uncached in</th><th>Cached in</th><th>Out</th><th>USD</th></tr></thead>
+<tbody>
+<tr><td>Lead</td><td>833</td><td>1,103,467</td><td>121,647,679</td><td>296,952</td><td>69.36</td></tr>
+<tr><td>Architecture</td><td>338</td><td>652,740</td><td>47,775,372</td><td>175,438</td><td>31.35</td></tr>
+<tr><td>Shops</td><td>295</td><td>706,195</td><td>42,705,731</td><td>156,396</td><td>28.99</td></tr>
+<tr><td>Traffic</td><td>218</td><td>466,152</td><td>31,031,974</td><td>126,587</td><td>21.21</td></tr>
+</tbody><tfoot><tr><td>Total</td><td>1,684</td><td>2,928,554</td><td>243,160,756</td><td>755,373</td><td>150.91</td></tr></tfoot></table></div>
+<p><a href="https://openai.com/index/introducing-gpt-6-3-astra/">Standard rates</a> per million tokens were $8 uncached input, $0.40 cached input and $40 output. The recorded cache share was 98.81%. The 173,053 reasoning tokens are already in output. Image generation, other tools, equipment and power are outside this estimate. This model comparison assumes the same prompts and cache hits on the API.</p>
+<h3>Spend in successive half hours</h3>
+<div class="bars" aria-label="Estimated dollar costs for successive half-hour intervals">
+<div>$29.04<b style="--height:87px"></b>0–30</div><div>$39.93<b style="--height:120px"></b>30–60</div><div>$38.33<b style="--height:115px"></b>60–90</div><div>$20.28<b style="--height:61px"></b>90–120</div><div>$10.72<b style="--height:32px"></b>120–150</div><div>$12.60<b style="--height:38px"></b>150–179</div>
+</div>
+<p>Half-hour labels are elapsed minutes. Each bar is rounded independently. Most parallel modelling had finished by minute 102. The last hour included two long browser runs, which consumed wall time even when no model call was needed. It accounted for about 15.5% of the estimated model cost.</p>
+<div class="calc"><strong>Try a different assumption</strong>
+<label>Cached share of input <output id="share">98.81%</output><input id="cache" type="range" min="0" max="100" value="98.81" step=".01"></label>
+<div>API equivalent <output id="api">$150.91</output></div>
+<label>Monthly plan in USD <output id="fee">$100</output><input id="plan" type="range" min="0" max="500" step="5" value="100"></label>
+<div>13-point allocation <output id="allocation">$3.00</output></div>
+<p class="aside">The first slider holds total tokens constant. The second uses monthly price × 12 ÷ 52 × 0.13. These are alternative models. Adding them would double count the same work. <a href="#cost" id="reset">Reset assumptions</a></p>
+</div>
+<p>The shared weekly meter rose by 13 percentage points during the run. Readings are rounded and can lag. Concurrent activity can contribute to the difference. There was no observed quota stop. The public record retains only the change in the weekly meter. The <a href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers">$100/month tier</a> is an example for allocating a fixed fee. It does not establish anyone’s actual bill.</p>
+<p><a href="docs/usage.json">Inspect the aggregated usage</a> or run <code>node tools/verify-usage.mjs</code> in the checkout. The public file omits session IDs, credentials and transcripts. It excludes the later Chrome launch, this report and GitHub packaging.</p>
+<h3>What actually ran</h3>
+<div class="scroll"><table><tbody>
+<tr><th>Full walk</th><td>Offline Chrome, Balanced 1280 × 720. One Space press. 327,992 animation frames over 55:42.78. Of those, 61 intervals exceeded 50 ms. Peak 784.7 ms. <a href="evidence/traversal/run.json">First build log</a>.</td></tr>
+<tr><th>Full jog</th><td>Same settings, Shift held and one Space press. 92,419 frames over 22:11.45. 75 intervals exceeded 50 ms. Peak 1,152.8 ms under concurrent work. Both traversals reached 5,176 m without missing near-detail sections or invalid positions. <a href="evidence/jog/run.json">Revised build log</a>.</td></tr>
+<tr><th>Throughput</th><td>Headless Chrome with street sound and no film capture. Two eight-second takes per setting, North Point and Causeway Bay. High 102.06 fps at 1920 × 1080. Balanced 112.17 at 1814 × 1020. Performance 128.92 at 1215 × 683. <a href="evidence/benchmark.json">Frame intervals</a>.</td></tr>
+<tr><th>Crossings</th><td>36 pavement simulations and 300 traversal cases at 25 crossings. A separate traffic simulation covered one hour and 375 additional attempts, with no detected overlap in its collision envelopes. Accessories can still intersect. <a href="evidence/simulation.txt">Traffic report</a>.</td></tr>
+<tr><th>Distribution</th><td>The original source ZIP rebuilt to the identical single-file SHA-256. All 566 files in the original complete bundle matched their originals. An extraction to a new folder with spaces and Traditional Chinese characters passed the gallery, film and game-jump checks. <a href="evidence/verified.json">Verification record</a>.</td></tr>
+</tbody></table></div>
+</div></section>
+<section id="finish"><div class="num">08 <span>Central</span></div><div>
+<h2>At Pottinger Street</h2>
+<p class="intro">The most persuasive place to judge the scene is a moving crossing. Watch a tram pass behind a pedestrian, then look down at the join between the kerb and the road.</p>
+<p>The scene still shows its construction in repeated faces, clothing, occasional foot slip, shallow shop displays and glass reflections that lag a turn. Coarse indirect light can leak past thin occluders. A major jump can pause. Shop interiors, side streets, bridges and vehicle boarding are outside the walkable area. Neither a physical phone nor a non-Chromium browser was measured.</p>
+<p>The source, prompt, measurements and compressed film live in the <a href="https://github.com/az9713/gpt-6.3-astra-persistent-mode-demo">public repository</a>. The <a href="https://github.com/az9713/gpt-6.3-astra-persistent-mode-demo/blob/main/docs/review.md">visual review</a> records the tests in more detail. The <a href="https://github.com/az9713/gpt-6.3-astra-persistent-mode-demo/releases/tag/v1.0.0">offline release</a> preserves the original walk, gallery and evidence. The article and web edition were produced afterward. The first anonymous request to the raw GitHub attachment URL returned HTTP 404. The rendered README supplied a working player URL. A signed-out Chrome test played it and a separate download matched the compressed file byte for byte.</p>
+<p><a class="go" href="https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/">Start on King’s Road ↗</a></p>
+</div>
+<figure class="wide"><img loading="lazy" src="evidence/views/18-central.jpg" alt="Looking west from a covered pavement in Central as a red tram passes"><figcaption>Des Voeux Road Central. The simulation continues beyond the camera’s final stop to keep traffic moving through the frame.</figcaption></figure></section>
+</main>
+<footer><a href="#top">Back to the beginning ↑</a><a href="https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/evidence/">View all the captures</a><a href="https://github.com/az9713/gpt-6.3-astra-persistent-mode-demo/blob/main/public/credits.txt">Sources and credits</a></footer>
+<script>
+for(const input of document.querySelectorAll('.slider input')){
+ const move=()=>input.parentElement.style.setProperty('--cut',input.value+'%')
+ input.addEventListener('input',move)
+ move()
+}
+const byId=id=>document.getElementById(id)
+const cache=byId('cache'),plan=byId('plan')
+const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'})
+function recalculate(){
+ const ratio=+cache.value===98.81?243160756/246089310:+cache.value/100
+ byId('api').value=usd((246089310*(8-7.6*ratio)+40*755373)/1e6)
+ byId('share').value=(ratio*100).toFixed(2)+'%'
+ byId('fee').value='$'+plan.value
+ byId('allocation').value=usd(+plan.value*12/52*.13)
+}
+cache.oninput=plan.oninput=recalculate
+byId('reset').onclick=e=>{e.preventDefault();cache.value=98.81;plan.value=100;recalculate()}
+recalculate()
+</script>
+</body>
+</html>

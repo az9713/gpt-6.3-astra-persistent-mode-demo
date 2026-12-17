@@ -1,0 +1,215 @@
+{
+  "matches": true,
+  "assets": [
+    {
+      "path": "arch/ashlar.webp",
+      "contentType": "image/webp",
+      "bytes": 472412,
+      "sha256": "fd491442b1b73da7540390e4140cea51c41b7c5df8a9896a75988016ec46826f"
+    },
+    {
+      "path": "arch/curtain.webp",
+      "contentType": "image/webp",
+      "bytes": 49972,
+      "sha256": "be19dc9c2a850b04fe671648d6b9ac9dee47d4a29357d10065854d338555c1d6"
+    },
+    {
+      "path": "arch/grid.webp",
+      "contentType": "image/webp",
+      "bytes": 26546,
+      "sha256": "3427baf33b25e045a9166ca0ce80e968a9027bd08816961fb39dfe4c45bc9c91"
+    },
+    {
+      "path": "arch/hedge.webp",
+      "contentType": "image/webp",
+      "bytes": 34044,
+      "sha256": "5c896d2d9830d5d7c87d235032bb9e736d1d201b7f9380f5cc5129ef930e4cc9"
+    },
+    {
+      "path": "arch/lettering.webp",
+      "contentType": "image/webp",
+      "bytes": 325008,
+      "sha256": "e7e8e008f8e22c0ebec20a325acfc8b243377ee2b3507ce00f89c5d866bfe0aa"
+    },
+    {
+      "path": "arch/lobby.webp",
+      "contentType": "image/webp",
+      "bytes": 151418,
+      "sha256": "fb22ea33011d937e8a3a67b9923419dae15f68bb93ab9dc31c06f55d511b65b6"
+    },
+    {
+      "path": "arch/pavement.webp",
+      "contentType": "image/webp",
+      "bytes": 474506,
+      "sha256": "3a3d936aa918059e44069dc2bd429182fa967cb3aa5dc06bd1f729ffda301f8a"
+    },
+    {
+      "path": "arch/roof.webp",
+      "contentType": "image/webp",
+      "bytes": 19870,
+      "sha256": "7aabc51b1b91f2417cbccaa79e3e5a79b11eb2e2673b72b3834cfc35d78e49c5"
+    },
+    {
+      "path": "assets/index-BJQ77F-u.js",
+      "contentType": "text/javascript",
+      "bytes": 1237764,
+      "sha256": "80a01a7e0fbfa17db2fb42d57a1b873c0e097295dbf38fd935c8ce55cee60105"
+    },
+    {
+      "path": "assets/index-Cs7JVGfk.css",
+      "contentType": "text/css",
+      "bytes": 7074,
+      "sha256": "e8eea2a3848f7c6b00f7b38509208a3c7ed64dca66fddf1f0660d4aeb3d5a274"
+    },
+    {
+      "path": "credits.txt",
+      "contentType": "text/plain",
+      "bytes": 4228,
+      "sha256": "eb9229e6daffd359acea980c3c1006cc2a112fb393583f8fbc6b5330006ef521"
+    },
+    {
+      "path": "ground/bitumen.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 2237949,
+      "sha256": "4359c4b390b8b08c4a5ef761ac80c1680e310c05f18b1d3fd5924dfdc3161deb"
+    },
+    {
+      "path": "ground/bitumen_n.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 1790741,
+      "sha256": "8df7a52e3b4a440d5797def1d86f00ff36f1910daeaa51bef9b3350e76f83f98"
+    },
+    {
+      "path": "ground/bitumen_r.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 1372428,
+      "sha256": "8d21bf616420e43304c6b62efdab953a19c8741ed033f0924ab7bdb24e096944"
+    },
+    {
+      "path": "ground/clay.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 1013528,
+      "sha256": "6da21cb2622768c193bd551531644f66a153df06c4ad45dda3d648fa7e97444c"
+    },
+    {
+      "path": "ground/clay_n.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 748511,
+      "sha256": "f0ab9f913b40d80d4efd1fd709b30ceaddfe7c3ffb5d086e96c94beb4cbb4c5d"
+    },
+    {
+      "path": "ground/clay_r.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 714074,
+      "sha256": "ed6f1218016a280eeb4b70641dbcfc15e1ad1bcf915488e6f7faddbc1e23f5ba"
+    },
+    {
+      "path": "ground/concrete.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 490107,
+      "sha256": "cfffe61ed45b9d2f51430b64b37ffb12f51ec89a80b54f99069478b85269f7c8"
+    },
+    {
+      "path": "ground/concrete_n.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 349836,
+      "sha256": "83c60bb233b808fa8098248bc2779bbb1a3a4bfb397be197bd8ebdb4ab42234e"
+    },
+    {
+      "path": "ground/concrete_r.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 344196,
+      "sha256": "3513c3920b3b699bf44e4ec09d1bcda7270a0498ae754b8de315a79b9ab15b06"
+    },
+    {
+      "path": "ground/stone.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 1049997,
+      "sha256": "483226dfebcfc5f0192972488e803f653328762134325db733486a190e400319"
+    },
+    {
+      "path": "ground/stone_n.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 703767,
+      "sha256": "5fa017c858bc961d1924327c751a89c194c40d4ec9ccf6b9b7a97e518dfe7d2f"
+    },
+    {
+      "path": "ground/stone_r.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 556310,
+      "sha256": "9a69005e0a6822e2a4e47f7e74bc219cade58abb1ed17683fb5c3dae41de150c"
+    },
+    {
+      "path": "index.html",
+      "contentType": "text/html",
+      "bytes": 3800,
+      "sha256": "156ee6c1e1882c29c508a8b6f471a4ee9a2728fc95478b613d49abfd418900d5"
+    },
+    {
+      "path": "irradiance.bin",
+      "contentType": "application/octet-stream",
+      "bytes": 2661120,
+      "sha256": "8c66eeec73f793dfbccd9f1f701d03ec14d8da5d58fc6995d863f4b23587657f"
+    },
+    {
+      "path": "kiosk/print.webp",
+      "contentType": "image/webp",
+      "bytes": 649420,
+      "sha256": "662c58d7b498430d5eabb00b9bd75522ac866ce9eac99c59f93a77ca3489e917"
+    },
+    {
+      "path": "people/arms.bin",
+      "contentType": "application/octet-stream",
+      "bytes": 57200,
+      "sha256": "e749cc8b9d174d12f86ef302ff5ab7e6f405b746ec5c2c70ddcec25115bfcbf2"
+    },
+    {
+      "path": "people/cast.json",
+      "contentType": "application/json",
+      "bytes": 14569,
+      "sha256": "8b828222684cf90496346d706f96e0a4c5af2a43770ae80305188f6c6464092e"
+    },
+    {
+      "path": "people/cast.webp",
+      "contentType": "image/webp",
+      "bytes": 1484118,
+      "sha256": "a733001d11fe130389992f8e6db294db317c6277c5f0b19d485dd767ecf043c5"
+    },
+    {
+      "path": "people/poses.pack",
+      "contentType": "text/plain",
+      "bytes": 6123594,
+      "sha256": "49c1bfe4ac3377282de3f2c3aac96123d76a7066b81509f1ec88d1bde5ca221e"
+    },
+    {
+      "path": "shops/ad-type.webp",
+      "contentType": "image/webp",
+      "bytes": 482808,
+      "sha256": "81dfdc746e25ccf5b1e15ccf10f85cacd27711d53e02ba000f5ceaa356143717"
+    },
+    {
+      "path": "shops/campaigns.webp",
+      "contentType": "image/webp",
+      "bytes": 525624,
+      "sha256": "bbc78963676681dbbe87a117fa883f2c5ebb4b689bf4bcebb247533f92ffb567"
+    },
+    {
+      "path": "shops/retail.webp",
+      "contentType": "image/webp",
+      "bytes": 2187514,
+      "sha256": "26e35c2f1e79716aa9d3c83e751e8c9aa903ee61a7705bd508757cb41833c8b3"
+    },
+    {
+      "path": "shops/signs.webp",
+      "contentType": "image/webp",
+      "bytes": 1839928,
+      "sha256": "7254940c2f7666841c6623be9e6754968d15acb2bd988392f5821948cb444a96"
+    },
+    {
+      "path": "sky.hdr",
+      "contentType": "text/plain",
+      "bytes": 5451493,
+      "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198"
+    }
+  ]
+}

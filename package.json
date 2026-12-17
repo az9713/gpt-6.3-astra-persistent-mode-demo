@@ -1,0 +1,31 @@
+{
+  "name": "island-westbound",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive first-person Three.js walk across Hong Kong Island.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5186",
+    "build": "vite build",
+    "portable": "npm run build && node tools/portable.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5187",
+    "test": "node tools/navigation-test.mjs && node tools/traffic-check.mjs 3600 && node tools/traffic-walk.mjs 5",
+    "test:browser": "node tools/live-test.mjs",
+    "test:crowd": "node tools/crowd-check.mjs",
+    "test:grade": "node tools/grade.mjs",
+    "test:route": "node tools/calibration.mjs",
+    "test:walk": "node tools/traverse.mjs",
+    "test:lighting": "node tools/light-study.mjs",
+    "movie": "node tools/reel.mjs",
+    "guide": "node tools/guide.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "meshoptimizer": "1.3.0",
+    "playwright": "1.66.0",
+    "sharp": "0.35.6",
+    "vite": "8.4.4"
+  }
+}

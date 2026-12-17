@@ -1,0 +1,13 @@
+node_modules/
+dist/
+refs/
+review/
+*.log
+*.zip
+.local/
+__pycache__/
+*.pyc
+Island-Westbound.html
+Island-Westbound-preview.mp4
+evidence/
+SHA256SUMS.txt

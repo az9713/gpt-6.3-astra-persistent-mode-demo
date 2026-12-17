@@ -1,0 +1,114 @@
+{
+  "model": "gpt-6.3-astra",
+  "startUTC": "2026-12-17T07:21:55.349Z",
+  "endUTC": "2026-12-17T10:20:55.783Z",
+  "halfHourUsage": [
+    {
+      "input_tokens": 38908568,
+      "cached_input_tokens": 38195373,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 201478,
+      "reasoning_output_tokens": 34109,
+      "total_tokens": 39110046
+    },
+    {
+      "input_tokens": 61876722,
+      "cached_input_tokens": 60946739,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 202887,
+      "reasoning_output_tokens": 45535,
+      "total_tokens": 62079609
+    },
+    {
+      "input_tokens": 68552503,
+      "cached_input_tokens": 67984893,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 164822,
+      "reasoning_output_tokens": 47670,
+      "total_tokens": 68717325
+    },
+    {
+      "input_tokens": 35646436,
+      "cached_input_tokens": 35313385,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 87311,
+      "reasoning_output_tokens": 24957,
+      "total_tokens": 35733747
+    },
+    {
+      "input_tokens": 17084344,
+      "cached_input_tokens": 16868601,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 56074,
+      "reasoning_output_tokens": 10412,
+      "total_tokens": 17140418
+    },
+    {
+      "input_tokens": 24020737,
+      "cached_input_tokens": 23851765,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 42801,
+      "reasoning_output_tokens": 10370,
+      "total_tokens": 24063538
+    }
+  ],
+  "roles": {
+    "lead": {
+      "input_tokens": 122751146,
+      "cached_input_tokens": 121647679,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 296952,
+      "reasoning_output_tokens": 58832,
+      "total_tokens": 123048098,
+      "responses": 833,
+      "peakInput": 246971
+    },
+    "architecture": {
+      "input_tokens": 48428112,
+      "cached_input_tokens": 47775372,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 175438,
+      "reasoning_output_tokens": 37035,
+      "total_tokens": 48603550,
+      "responses": 338,
+      "peakInput": 247290
+    },
+    "shops": {
+      "input_tokens": 43411926,
+      "cached_input_tokens": 42705731,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 156396,
+      "reasoning_output_tokens": 43684,
+      "total_tokens": 43568322,
+      "responses": 295,
+      "peakInput": 245764
+    },
+    "traffic": {
+      "input_tokens": 31498126,
+      "cached_input_tokens": 31031974,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 126587,
+      "reasoning_output_tokens": 33502,
+      "total_tokens": 31624713,
+      "responses": 218,
+      "peakInput": 246179
+    }
+  },
+  "totals": {
+    "input_tokens": 246089310,
+    "cached_input_tokens": 243160756,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 755373,
+    "reasoning_output_tokens": 173053,
+    "total_tokens": 246844683,
+    "responses": 1684
+  },
+  "standardUsdPerMillion": {
+    "uncachedInput": 8,
+    "cachedInput": 0.4,
+    "output": 40
+  },
+  "estimatedApiUsd": 150.907654,
+  "actualBilledUsd": null,
+  "weeklyChangePercentagePoints": 13
+}

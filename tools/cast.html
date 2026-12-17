@@ -1,0 +1,31 @@
+<!doctype html><link rel="icon" href="data:,"><style>body{margin:0}</style><script type=module>
+import * as T from 'three'
+import {createCrowd} from '../src/crowd.js'
+const scene=new T.Scene(),camera=new T.OrthographicCamera(-4.7,4.7,1.16,-1.16,.01,20),renderer=new T.WebGLRenderer({antialias:true})
+document.body.appendChild(renderer.domElement);renderer.setSize(1800,440)
+camera.position.set(0,.94,6);scene.background=new T.Color(0x777e82)
+const c=await createCrowd(scene,'high'); c.foot.visible=false
+const d=new T.DirectionalLight(0xffefde,2.8);d.position.set(2,5,3);scene.add(d,new T.HemisphereLight(0xddeeff,0xffeacf,1.6))
+let floor=new T.Mesh(new T.BoxGeometry(15,.04,8),new T.MeshStandardMaterial({color:0x393430}));floor.position.set(0,-.02,0);scene.add(floor)
+function render(angle,frame,lod=0,style=-1){
+c.details.clear()
+for(let i=0;i<c.models.length;i++){
+ let o=c.meshes[i][lod],q=new T.Object3D()
+ for(let a of c.meshes[i])a.visible=false
+ q.rotation.y=angle;q.position.set((i-5)*.85,0,0);q.updateMatrix()
+ o.visible=true;o.count=1;o.setMatrixAt(0,q.matrix)
+ if(style>=0)c.details.add(i,frame,style,q)
+ o.instanceMatrix.needsUpdate=true
+ o.geometry.attributes.clothing.setXYZW(0,.98-(i%3)*.23,1-(i%5)*.15,.41+(i%4)*.18,(i*50+frame+.5)/(c.models.length*50));o.geometry.attributes.clothing.needsUpdate=true
+}
+c.details.finish()
+renderer.render(scene,camera)
+}
+window.portrait=(yaw,n,style)=>{
+ camera.zoom=3.25;camera.position.set((n-5)*.85,1.57,6);camera.updateProjectionMatrix()
+ render(yaw,13.7,0,style)
+}
+render(0,30);window.render=render;window.crowd=c
+</script>
+
+

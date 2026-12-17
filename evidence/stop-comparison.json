@@ -1,0 +1,342 @@
+{
+  "units": "metres",
+  "axes": [
+    "east",
+    "north"
+  ],
+  "origin": "North Point Road",
+  "description": "Flat-plane stop chords compared to the smoothed tram centreline with matching station distances. The model uses the route coordinate for speed. The inside and outside pavements follow slightly different arcs around bends.",
+  "worst": 29.09,
+  "median": 19.05,
+  "totals": [
+    {
+      "offset": -10.52,
+      "horizontalWalkLength": 5189.04
+    },
+    {
+      "offset": 0,
+      "horizontalWalkLength": 5176
+    },
+    {
+      "offset": 10.52,
+      "horizontalWalkLength": 5162.96
+    }
+  ],
+  "anchors": [
+    {
+      "id": "99116",
+      "en": "North Point Road",
+      "tc": "北角道",
+      "s": 0,
+      "original": [
+        0,
+        0
+      ],
+      "rendered": [
+        0,
+        0
+      ],
+      "residual": 0
+    },
+    {
+      "id": "99117",
+      "en": "Fortress Hill",
+      "tc": "炮台山",
+      "s": 320,
+      "original": [
+        -282.36,
+        -150.61
+      ],
+      "rendered": [
+        -278.89,
+        -154.51
+      ],
+      "residual": 5.22
+    },
+    {
+      "id": "99118",
+      "en": "Jupiter Street",
+      "tc": "木星街",
+      "s": 635,
+      "original": [
+        -427.66,
+        -429.67
+      ],
+      "rendered": [
+        -429.06,
+        -429.68
+      ],
+      "residual": 1.41
+    },
+    {
+      "id": "99119",
+      "en": "Lau Li Street",
+      "tc": "琉璃街",
+      "s": 873,
+      "original": [
+        -445.18,
+        -667.76
+      ],
+      "rendered": [
+        -457.16,
+        -665.66
+      ],
+      "residual": 12.17
+    },
+    {
+      "id": "99120",
+      "en": "Lau Sin Street",
+      "tc": "留仙街",
+      "s": 1082,
+      "original": [
+        -503.91,
+        -868.2
+      ],
+      "rendered": [
+        -520.98,
+        -863.61
+      ],
+      "residual": 17.68
+    },
+    {
+      "id": "99121",
+      "en": "Victoria Park",
+      "tc": "維多利亞公園",
+      "s": 1428,
+      "original": [
+        -769.78,
+        -1089.68
+      ],
+      "rendered": [
+        -778.99,
+        -1092.78
+      ],
+      "residual": 9.72
+    },
+    {
+      "id": "99122",
+      "en": "Shelter Street",
+      "tc": "信德街",
+      "s": 1620,
+      "original": [
+        -925.39,
+        -1201.53
+      ],
+      "rendered": [
+        -938.47,
+        -1198.59
+      ],
+      "residual": 13.41
+    },
+    {
+      "id": "99123",
+      "en": "Pennington Street",
+      "tc": "邊寧頓街",
+      "s": 1776,
+      "original": [
+        -1080.99,
+        -1218.14
+      ],
+      "rendered": [
+        -1092.09,
+        -1216.57
+      ],
+      "residual": 11.21
+    },
+    {
+      "id": "99124",
+      "en": "Paterson Street",
+      "tc": "百德新街",
+      "s": 1899,
+      "original": [
+        -1197.44,
+        -1178.27
+      ],
+      "rendered": [
+        -1212.61,
+        -1192.63
+      ],
+      "residual": 20.89
+    },
+    {
+      "id": "99125",
+      "en": "Canal Road West",
+      "tc": "堅拿道西",
+      "s": 2336,
+      "original": [
+        -1630.25,
+        -1235.86
+      ],
+      "rendered": [
+        -1645.28,
+        -1248.44
+      ],
+      "residual": 19.6
+    },
+    {
+      "id": "99126",
+      "en": "Tonnochy Road",
+      "tc": "杜老誌道",
+      "s": 2727,
+      "original": [
+        -1999.17,
+        -1366.53
+      ],
+      "rendered": [
+        -2012.87,
+        -1381.11
+      ],
+      "residual": 20.01
+    },
+    {
+      "id": "99127",
+      "en": "Burrows Street",
+      "tc": "巴路士街",
+      "s": 2935,
+      "original": [
+        -2180.54,
+        -1467.31
+      ],
+      "rendered": [
+        -2197.88,
+        -1475.98
+      ],
+      "residual": 19.39
+    },
+    {
+      "id": "99128",
+      "en": "O'Brien Road",
+      "tc": "柯布連道",
+      "s": 3204,
+      "original": [
+        -2438.16,
+        -1545.93
+      ],
+      "rendered": [
+        -2454.7,
+        -1555.27
+      ],
+      "residual": 18.99
+    },
+    {
+      "id": "99129",
+      "en": "Swatow Street",
+      "tc": "汕頭街",
+      "s": 3344,
+      "original": [
+        -2577.28,
+        -1562.54
+      ],
+      "rendered": [
+        -2593.58,
+        -1566.4
+      ],
+      "residual": 16.75
+    },
+    {
+      "id": "99130",
+      "en": "Gresson Street",
+      "tc": "機利臣街",
+      "s": 3557,
+      "original": [
+        -2774.11,
+        -1482.81
+      ],
+      "rendered": [
+        -2793.76,
+        -1495.29
+      ],
+      "residual": 23.29
+    },
+    {
+      "id": "99132",
+      "en": "Arsenal Street",
+      "tc": "軍器廠街",
+      "s": 3740,
+      "original": [
+        -2943.11,
+        -1410.83
+      ],
+      "rendered": [
+        -2964.02,
+        -1428.53
+      ],
+      "residual": 27.39
+    },
+    {
+      "id": "99133",
+      "en": "Admiralty MTR Station",
+      "tc": "金鐘港鐵站",
+      "s": 4153,
+      "original": [
+        -3352.22,
+        -1354.35
+      ],
+      "rendered": [
+        -3370.66,
+        -1359.13
+      ],
+      "residual": 19.05
+    },
+    {
+      "id": "99134",
+      "en": "Cotton Tree Drive",
+      "tc": "紅棉道",
+      "s": 4355,
+      "original": [
+        -3524.31,
+        -1250.25
+      ],
+      "rendered": [
+        -3548.19,
+        -1263.37
+      ],
+      "residual": 27.25
+    },
+    {
+      "id": "99135",
+      "en": "Bank Street",
+      "tc": "銀行街",
+      "s": 4721,
+      "original": [
+        -3856.13,
+        -1094.11
+      ],
+      "rendered": [
+        -3877.48,
+        -1103.83
+      ],
+      "residual": 23.46
+    },
+    {
+      "id": "99136",
+      "en": "Pedder Street",
+      "tc": "畢打街",
+      "s": 4936,
+      "original": [
+        -4030.29,
+        -968.98
+      ],
+      "rendered": [
+        -4050.08,
+        -976.21
+      ],
+      "residual": 21.07
+    },
+    {
+      "id": "99137",
+      "en": "Pottinger Street",
+      "tc": "砵甸乍街",
+      "s": 5176,
+      "original": [
+        -4173.52,
+        -776.29
+      ],
+      "rendered": [
+        -4199.76,
+        -788.84
+      ],
+      "residual": 29.09
+    }
+  ]
+}

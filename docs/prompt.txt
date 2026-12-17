@@ -1,0 +1,12 @@
+Using Three.js, implement a complete, fully coded 3D scene that runs in real time in a browser, using HDR-capable global illumination (indirect light and bounce light) to make it as photorealistic and visually striking as possible.
+
+Set the scene in contemporary Hong Kong Island on a sunny Summer day. Create a walking tour from North Point to Central. Meticulously build out details that evoke modern day Hong Kong along the main roads that connect the East side and the West such as Kings Road, Hennessey Road etc.
+
+Make it playable as a realistic first-person walking experience.
+Implement camera work and post-processing that feel raw (gritty) and close to live-action footage, including an appropriate eye level (eye height), subtle movement while walking (head bob), the perspective characteristic of a wide-angle lens, automatic exposure adjustment (Auto Exposure), and slight lens distortion and film grain.
+
+- Actively gather the reference images you need and use visual understanding tools.
+- Don’t stop at writing code. Actually launch the scene in a browser, walk through it, and take screenshots from multiple viewpoints to evaluate it visually. Detect broken scale, blown-out highlights and crushed shadows in the lighting, floating objects, and CG-specific unnaturalness, then iteratively refine the look (lookdev) until it approaches the references.
+- Use as many subagents as you like, and appropriately divide and parallelize tasks such as “rendering foundation, HDR/GI, sky and cloud shaders,” “residential architecture shells, road surfaces and drainage channels,” “detailed props such as utility poles, power lines, streetlights, outdoor AC units, potted plants, and vehicles,” and “generating original textures and roughness maps for asphalt and weathered walls,” to achieve an overwhelming density of detail.
+
+Work up to 3 hours and no more.
