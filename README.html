@@ -74,7 +74,14 @@ details{padding:15px;border:1px solid #3a494b}nav{font:14px monospace}
 <p><strong><a href="./DEVELOPMENT-JOURNEY.html">Open the live journal</a></strong> · <a href="./README.html#journey">Read this README with the interactive page embedded</a></p>
 <p>Drag across the newsstand to compare indirect light, inspect the repaired kerb and change the cache assumptions in the cost calculator. Scroll inside the journal to explore the full story, or open it in a separate tab.</p>
 <h2>Persistent mode, <code>/goal</code> and the three-hour limit</h2>
-<p><strong>On GPT-6.3 Astra in a supported Codex desktop chat, <code>/goal</code> and <code>/persistent</code> both enable Persistent mode.</strong> The three-hour limit came from the <a href="https://github.com/az9713/gpt-6.3-astra-persistent-mode-demo/blob/main/docs/prompt.txt">last line of the prompt</a>. You can use either command with or without a deadline. <a href="https://learn.chatgpt.com/docs/long-running-work?surface=app">OpenAI’s desktop guide</a> explains when the same command starts a separate Goal mode.</p>
+<p><strong>On GPT-6.3 Astra in a supported desktop chat, <code>/persistent</code> and <code>/goal</code> are functionally equivalent.</strong> Both enable Persistent mode, so Astra can keep working without waiting for another prompt.</p>
+<ul>
+<li><strong><code>/persistent</code> for open-ended refinement</strong> — “Build a photorealistic Hong Kong walking tour. Refine it for up to three hours.”</li>
+<li><strong><code>/goal</code> for a measurable outcome</strong> — “Fix all failing tests and achieve 95% code coverage.”</li>
+</ul>
+<p>Either command works for either example. The choice is a prompting preference. The tour’s three-hour limit came from the <a href="https://github.com/az9713/gpt-6.3-astra-persistent-mode-demo/blob/main/docs/prompt.txt">last line of the prompt</a>.</p>
+<h3>When does <code>/goal</code> behave differently?</h3>
+<p>The distinction is mostly historical. <a href="https://learn.chatgpt.com/docs/long-running-work?surface=app">OpenAI’s desktop guide</a> explains where the original, separate Goal mode still applies.</p>
 <div class="table"><table>
 <thead>
 <tr>
