@@ -42,7 +42,16 @@ Drag across the newsstand to compare indirect light, inspect the repaired kerb a
 
 ## Persistent mode, `/goal` and the three-hour limit
 
-**On GPT-6.3 Astra in a supported Codex desktop chat, `/goal` and `/persistent` both enable Persistent mode.** The three-hour limit came from the [last line of the prompt](docs/prompt.txt). You can use either command with or without a deadline. [OpenAI’s desktop guide](https://learn.chatgpt.com/docs/long-running-work?surface=app) explains when the same command starts a separate Goal mode.
+**On GPT-6.3 Astra in a supported desktop chat, `/persistent` and `/goal` are functionally equivalent.** Both enable Persistent mode, so Astra can keep working without waiting for another prompt.
+
+- **`/persistent` for open-ended refinement** — “Build a photorealistic Hong Kong walking tour. Refine it for up to three hours.”
+- **`/goal` for a measurable outcome** — “Fix all failing tests and achieve 95% code coverage.”
+
+Either command works for either example. The choice is a prompting preference. The tour’s three-hour limit came from the [last line of the prompt](docs/prompt.txt).
+
+### When does `/goal` behave differently?
+
+The distinction is mostly historical. [OpenAI’s desktop guide](https://learn.chatgpt.com/docs/long-running-work?surface=app) explains where the original, separate Goal mode still applies.
 
 | What you choose | How work continues | What counts as done for this tour |
 |---|---|---|

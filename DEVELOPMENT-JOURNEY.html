@@ -64,7 +64,14 @@ Work up to 3 hours and no more.</pre></details>
 <div class="wide"><p class="aside">Cumulative figures use the API assumption in <a href="#cost">section 7</a>. These are stages of one run. The chronological images show different views. The second hour’s image comes from the build before the kerb repairs.</p></div>
 <div></div><div>
 <h3 id="modes">Would <code>/goal</code> have changed the walk?</h3>
-<p class="intro">On a supported GPT-6.3 Astra desktop chat, <code>/goal</code>, <code>/persistent</code> and the infinity button (∞) all select Persistent mode. The words you add decide whether you have a deadline.</p>
+<p class="intro">On GPT-6.3 Astra in a supported desktop chat, <code>/persistent</code> and <code>/goal</code> are functionally equivalent. Both enable Persistent mode, so Astra can keep working without waiting for another prompt.</p>
+<ul>
+<li><strong><code>/persistent</code> for open-ended refinement</strong> — “Build a photorealistic Hong Kong walking tour. Refine it for up to three hours.”</li>
+<li><strong><code>/goal</code> for a measurable outcome</strong> — “Fix all failing tests and achieve 95% code coverage.”</li>
+</ul>
+<p>Either command works for either example. The choice is a prompting preference. The tour’s three-hour limit came from the last line of the prompt.</p>
+<h3>When does <code>/goal</code> behave differently?</h3>
+<p>The distinction is mostly historical. Some chats still use the original Goal mode, which tracks an objective across turns.</p>
 <p>Imagine finding the raised utility cover at minute 150. Fixing it leaves about 28 minutes. Walking the corrected route takes 56 minutes. Here is what each instruction means at that moment.</p>
 <ol>
 <li><strong>Persistent mode without a user deadline.</strong> Ask for a normal-speed walk on the repaired build and a log of every stall. Astra can keep testing and refining in the same turn. It can finish once it has the evidence. Service limits and available usage still matter.</li>
