@@ -1,6 +1,6 @@
 [![Launch the live Hong Kong 3D walking tour from North Point to Central](media/social-preview.jpg)](https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/)
 
-# Island Westbound · 北角至中環
+# Island Westbound · North Point to Central
 
 Walk **5.176 km** from North Point to Central in a first-person Three.js reconstruction of Hong Kong Island. Follow the guided camera, cross the tram tracks on green or turn around to watch the traffic.
 
