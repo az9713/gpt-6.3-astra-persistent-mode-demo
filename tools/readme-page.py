@@ -1,6 +1,6 @@
 """Build the Pages version of README.md after node tools/pages.mjs.
 
-This version can contain an iframe. The GitHub repository uses a linked still.
+Both editions keep the linked previews. Pages also embeds the live journal.
 Requires Python-Markdown 3.8.2.
 """
 from pathlib import Path
@@ -16,16 +16,19 @@ text, videos = re.subn(
     r'^https://github.com/user-attachments/assets/[a-f0-9-]+$',
     '<video controls playsinline preload="none" poster="evidence/views/07-causeway-bay.jpg" src="media/island-westbound.mp4"></video>',
     text, flags=re.M)
-text, embeds = re.subn(
-    r'^\[!\[Open the interactive development journal.*$',
-    '<iframe id="journey" loading="lazy" title="Interactive development journey" src="./DEVELOPMENT-JOURNEY.html"></iframe>',
-    text, flags=re.M)
-assert videos == embeds == 1
-text = text.replace('The preview above links to the interactive version on GitHub Pages.',
-                    'Scroll inside the journal to explore the full story, or open it in a separate tab.')
-body = markdown.markdown(text, extensions=['tables', 'fenced_code', 'sane_lists'])
+assert videos == 1
+text = text.replace('./README.html#journey', '#journey')
+# GitHub renders Markdown inside details automatically. Python-Markdown needs
+# the explicit attribute for tables, code blocks and links inside each panel.
+text = text.replace('<details>', '<details markdown="1">')
+body = markdown.markdown(text, extensions=['tables', 'fenced_code', 'sane_lists', 'md_in_html', 'toc'])
 body = re.sub(r'href="((?:docs/|public/|tools/)[^"]+)"', r'href="' + repo + r'blob/main/\1"', body)
 body = body.replace('<table>', '<div class="table"><table>').replace('</table>', '</table></div>')
+body += """
+<h2>Interactive development journal</h2>
+<p>Scroll inside the journal or <a href="./DEVELOPMENT-JOURNEY.html">open the full article</a>.</p>
+<iframe id="journey" loading="lazy" title="Interactive development journey" src="./DEVELOPMENT-JOURNEY.html"></iframe>
+"""
 page = """<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -42,7 +45,10 @@ img,video,iframe{display:block;width:100%;border:0}
 iframe{height:86vh;height:86dvh;outline:1px solid #495856;scroll-margin:6vh}
 .table{overflow:auto}table{width:100%;font-size:15px}td,th{padding:12px;text-align:left;border-bottom:1px solid #3a494b;vertical-align:top}
 th,code{color:#ffd15e}pre{white-space:pre-wrap;padding:20px;background:#1b2629}
-details{padding:15px;border:1px solid #3a494b}nav{font:14px monospace}
+details{padding:14px 16px;border:1px solid #3a494b;margin:.6em 0}nav{font:14px monospace}
+summary{font-weight:600}h2,h3{scroll-margin-top:1em}
+#development-journey + .table table{table-layout:fixed}
+#development-journey + .table td:has(img){vertical-align:middle}
 @media(max-width:640px){:root{font-size:16px}td,th{font-size:14px;padding:6px}}
 </style>
 <nav><a href="./">Play</a> &nbsp; / &nbsp; <a href="#journey">Interactive journal</a> &nbsp; / &nbsp; <a href="__REPO__#readme">GitHub</a></nav>
