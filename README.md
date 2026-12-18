@@ -40,6 +40,23 @@ These are uncached input, cached input and output respectively. Reasoning is alr
 
 Drag across the newsstand to compare indirect light, inspect the repaired kerb and change the cache assumptions in the cost calculator. The preview above links to the interactive version on GitHub Pages.
 
+## Persistent mode, `/goal` and the three-hour limit
+
+**On GPT-6.3 Astra in a supported Codex desktop chat, `/goal` and `/persistent` both enable Persistent mode.** The three-hour limit came from the [last line of the prompt](docs/prompt.txt). You can use either command with or without a deadline. [OpenAI’s desktop guide](https://learn.chatgpt.com/docs/long-running-work?surface=app) explains when the same command starts a separate Goal mode.
+
+| What you choose | How work continues | What counts as done for this tour |
+|---|---|---|
+| 1. Persistent mode without a user deadline | Astra can build, inspect and revise within one turn. Usage and product limits still apply. | Give it a finish line, such as reaching Central on both pavements and reporting every failed crossing. It can finish as soon as it has the evidence. |
+| 2. Persistent mode with a user deadline **(this run)** | The same mode has an extra instruction to budget elapsed time. | “Work up to 3 hours and no more.” Finish early if ready. Otherwise, stop by the deadline and disclose gaps. We jogged the full revised route but had no time to walk it again at normal speed. |
+| 3. `/goal` with Persistent mode available in the desktop app | It selects the same mode as the infinity button (∞). There is no second objective to manage. | Without a deadline this is case 1. Add the three-hour sentence and it becomes case 2. |
+| 4. `/goal` in a chat that uses separate Goal mode | Codex keeps the objective across turns and prompts itself to resume unfinished work. The desktop progress row lets you pause, edit, resume or clear it. | Specify a testable objective, such as checking all 25 crossings, repairing failures and saving the results. The objective itself sets no three-hour deadline. |
+
+**Check the interface.** In the desktop app, look for **Persistent** in the model picker or a separate goal progress row. In eligible new [Codex CLI 0.178.0 chats](https://learn.chatgpt.com/docs/changelog), enter `/goal` **on its own**, then send the task. [Inline text can be treated as an ordinary prompt](https://github.com/openai/codex/pull/67314), and [resumed chats can retain older goal settings](https://github.com/openai/codex/pull/67315).
+
+**Try it on the existing tour.** Select Persistent and send “Walk both pavements from North Point to Central at 1.55 m/s. Log any stall longer than one second and save both reports.” For a timed version, append “Stop after one hour and list any unfinished checks.” Each walk takes about 56 minutes, so completing both in an hour would require parallel runs. Record the extra GPU load if you compare stall times.
+
+**Other useful choices.** An ordinary request can still run tests and fix defects. Use `/plan` first if you need help defining success. For monitoring, Persistent mode can wait between checks, for example until a route test finishes. The desktop app consumes no model tokens while it shows **Resting**. Checking the result and acting on it use tokens again. [See the tour examples and related limits](https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/DEVELOPMENT-JOURNEY.html#modes).
+
 ## What did persistent mode change?
 
 At minute 17, Chrome already showed a street. At minute 150, an automated geometry test caught a utility cover **15.6 cm above the road** under the Yee Wo Street bridge. The automatic walk passed beside it. Only a separate check along the kerb found the problem. Astra moved the cover, widened the walking boundary around leaning trees and repeated the route on the corrected build.
@@ -48,20 +65,22 @@ At minute 17, Chrome already showed a street. At minute 150, an automated geomet
 |---|---|
 | ![Early render of the empty pavement at North Point](media/first-street.jpg) | ![Final North Point with people, tram stop, lighting and signage](evidence/views/01-north-point.jpg) |
 
-[Persistent mode](https://developers.openai.com/blog/building-afterlight-with-astra) encouraged repeated inspection, repair and verification within one uninterrupted assignment. Parallel agents built architecture, shops and traffic while the lead integrated the renderer, crowd, route and tests. The user explicitly requested those agents. No follow-up prompt was needed to start a second lighting pass or check the entire walk.
+The team inspected, repaired and verified the scene in one turn. Parallel agents built architecture, shops and traffic while the lead integrated the renderer, crowd, route and tests. The user explicitly requested those agents. No follow-up prompt was needed to start a second lighting pass or check the entire walk.
 
 **Only the three-hour run was performed.** The checkpoints below come from that run. A different deadline could change the order of work. There is no controlled comparison showing a speedup or a guaranteed quality difference.
 
 | Scenario | What you would see or learn |
 |---|---|
-| Ordinary mode, same prompt | It could still produce the same features. The main risk is stopping after a convincing playable sample. A user might have to request the full traversal, exposure tests and edge-case repairs separately. We cannot assign a quality loss or cost to that scenario. |
-| Persistent, no user time limit | The agent could keep refining under its own stopping criteria. There would be less pressure to reserve a specific window for the full walk. More time might go to façades or people, with uncertain returns and spend. |
 | **1 hour** · observed checkpoint | [Working crossings](media/first-hour.jpg), moving traffic, dressed pedestrians, landmarks, street audio and an HDR sky. The first full route-wide bounce bake, offline package and endurance run were still ahead. Cumulative API equivalent **$68.98**. |
 | **2 hours** · observed checkpoint | Two lighting passes, exposure refinements, a portable player and a full walk in progress. Cumulative API equivalent **$127.59**. |
 | **3 hours** · delivered | A 55:43 walk on the earlier build, clearance repairs, a 22:11 jog on the revised build, 27 High-quality views, an offline rebuild and a film. **$150.91** total. The last hour added **$23.32**. |
 | **5 hours** · proposed use | Spend the extra two hours on simultaneous normal-speed traversals of both revised pavements, repeated faces and gait, and loading stalls. Retest the worst frames against the same cameras. A physical phone would still require a device. Cost cannot be projected linearly from this run. |
 
 The cap changed the schedule. Walking 5,176 m at 1.55 m/s consumes nearly 56 minutes. The first full walk began **109 minutes in**, while other checks continued. After the late fixes, about 28 minutes remained. A jog at 3.9 m/s could finish in that window. A second normal-speed walk could not.
+
+Without Persistent mode, the same prompt still required browser testing. An earlier handoff at the first playable build could have missed the kerb defect. Without a deadline, Astra could have repeated the full walk or finished earlier. Neither alternative was measured.
+
+**Time and cost are separate.** The prompt set a maximum elapsed time. This run did not test whether the app would automatically stop at three hours. The last hour accounted for only 15.5% of the estimated API cost because long browser tests could run between model calls.
 
 ## Original prompt
 

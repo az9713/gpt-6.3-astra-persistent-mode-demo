@@ -19,7 +19,7 @@ table{border-collapse:collapse;width:100%;text-align:left;font-size:15px;line-he
 </style>
 </head>
 <body>
-<header><a href="#top">Island Westbound <span lang="zh-Hant">北角至中環</span></a><nav><a href="#clock">The clock</a><a href="#light">Lighting</a><a href="#cost">Cost</a><a class="go" href="https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/">Walk the route ↗</a></nav></header>
+<header><a href="#top">Island Westbound <span lang="zh-Hant">北角至中環</span></a><nav><a href="#clock">The clock</a><a href="#modes">Modes</a><a href="#light">Lighting</a><a href="#cost">Cost</a><a class="go" href="https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/">Walk the route ↗</a></nav></header>
 <main id="top">
 <div class="hero">
 <img src="evidence/views/06-yee-wo-street.jpg" alt="A red taxi passes under the circular pedestrian bridge at Yee Wo Street in the rendered scene." fetchpriority="high">
@@ -54,7 +54,7 @@ Work up to 3 hours and no more.</pre></details>
 <section id="clock"><div class="num">02 <span>The clock</span></div><div>
 <h2>Reserve an hour just to walk it.</h2>
 <p>A full traversal at 1.55 m/s requires 3,339 seconds before loading and stalls. With three hours available, the latest theoretical start for one unbroken walk was about minute 124. A long test therefore had to begin while other work was still underway.</p>
-<p><a href="https://developers.openai.com/blog/building-afterlight-with-astra">Persistent mode</a> gave Astra room to follow a problem across repeated builds and long tests. The time limit set a stopping point. I used the same assignment to compare frames, make a correction, rerender and check whether the correction held elsewhere. The user gave the initial brief, then the original creation turn ran without additional instructions. No one had to type “keep going”.</p>
+<p>In <a href="#modes">Persistent mode</a>, I could compare frames, make a correction, rerender and check whether the correction held elsewhere. The original creation turn ran for 179 minutes without a follow-up prompt. The last sentence of the brief set the deadline.</p>
 </div>
 <div class="timeline wide">
 <article><span class="stamp">Hour 1 · $68.98 cumulative</span><h3>A street you can cross</h3><img loading="lazy" src="media/first-hour.jpg" alt="An early yellow crossing with a walker and a bus"><p>In the first 15 minutes the agents brought together a road, shops, vehicles and building fronts. By minute 56, this crossing had traffic, rigged walkers and directional paint. The HDR sky was in place. The full lighting field and portable player came later.</p></article>
@@ -63,6 +63,22 @@ Work up to 3 hours and no more.</pre></details>
 </div>
 <div class="wide"><p class="aside">Cumulative figures use the API assumption in <a href="#cost">section 7</a>. These are stages of one run. The chronological images show different views. The second hour’s image comes from the build before the kerb repairs.</p></div>
 <div></div><div>
+<h3 id="modes">Would <code>/goal</code> have changed the walk?</h3>
+<p class="intro">On a supported GPT-6.3 Astra desktop chat, <code>/goal</code>, <code>/persistent</code> and the infinity button (∞) all select Persistent mode. The words you add decide whether you have a deadline.</p>
+<p>Imagine finding the raised utility cover at minute 150. Fixing it leaves about 28 minutes. Walking the corrected route takes 56 minutes. Here is what each instruction means at that moment.</p>
+<ol>
+<li><strong>Persistent mode without a user deadline.</strong> Ask for a normal-speed walk on the repaired build and a log of every stall. Astra can keep testing and refining in the same turn. It can finish once it has the evidence. Service limits and available usage still matter.</li>
+<li><strong>Persistent mode with a deadline.</strong> Our prompt ended with “Work up to 3 hours and no more.” A 22-minute jog still fit. I used it to check the corrected route and reported which build each test covered. A deadline can leave a test unfinished even if the scene is playable.</li>
+<li><strong><code>/goal</code> on supported desktop models.</strong> The picker shows <strong>Persistent</strong>. With the same brief and deadline, this selects case 2. Leave the deadline out and it selects case 1. There is no extra goal running alongside the task.</li>
+<li><strong>Separate Goal mode.</strong> Where Persistent mode is unavailable and Goals are enabled, <code>/goal</code> stores an objective. Reminders carry unfinished work into later turns. The desktop progress row lets you pause, edit, resume or clear the objective. If the goal requires a normal-speed walk, a jog alone leaves that requirement open.</li>
+</ol>
+<p class="note">For a future run, I would ask “Walk both corrected pavements at 1.55 m/s. Save the logs, identify any stalls over one second and list every check still open when time runs out.” That makes the handoff useful even if time expires.</p>
+<details><summary>Other ways to work, including the CLI and API</summary>
+<p><strong>Plan, execute or monitor.</strong> Use <code>/plan</code> to decide what evidence to collect. An ordinary request can run the tests. For a long test, Persistent mode can also wait and check back. While the app shows <strong>Resting</strong>, the model uses no tokens. Each new check can use tokens. The usual approvals apply throughout. See <a href="https://learn.chatgpt.com/docs/long-running-work?surface=app">OpenAI’s desktop guide</a>.</p>
+<p><strong>Terminal.</strong> In eligible new chats in <a href="https://learn.chatgpt.com/docs/changelog">Codex CLI 0.178.0</a>, enter <code>/goal</code> alone, then send the task. <a href="https://github.com/openai/codex/pull/67314">Text on the same line can become a literal prompt</a>. <a href="https://github.com/openai/codex/pull/67315">Resumed chats retain their goal settings</a>.</p>
+<p><strong>Time and tokens.</strong> The tour used a written deadline. Developers can separately set a <a href="https://learn.chatgpt.com/docs/app-server#manage-a-thread-goal">token budget for a thread goal</a>. The <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning">Responses API beta</a> has its own deadline setting, currently limited to <code>24h</code>. Neither setting supplied this project’s three-hour limit.</p>
+</details>
+<p class="aside">Product behaviour checked on 17 December 2026 against <a href="https://learn.chatgpt.com/docs/long-running-work?surface=app">OpenAI’s guide to long-running work</a>. Only case 2 was tested here.</p>
 <h3>How much difference did the mode make?</h3>
 <p>There was no control run. Ordinary mode could have used the same tools and produced the same scene. A plausible earlier handoff is the working offline player at minute 91. At that point a short demo could have passed while the floating cover, tree clearance and full-route stalls were still unknown. The log measures how the agent spent its time. It cannot isolate the effect of mode selection.</p>
 <p><strong>One hour.</strong> An earlier deadline could have prompted an earlier package or a shorter route. At the actual one-hour mark, the whole-route lighting bake and endurance checks had yet to run. Promising a verified 56-minute walk in an hour leaves roughly four minutes to build it.</p>
