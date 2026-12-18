@@ -1,3 +1,5 @@
+[![Launch the live Hong Kong 3D walking tour from North Point to Central](media/social-preview.jpg)](https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/)
+
 # Island Westbound · 北角至中環
 
 **[Walk from North Point](https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/) · [Start under the Yee Wo Street bridge on High](https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/?s=1709&x=10.356&yaw=.651&pitch=.313&quality=high) · [Read the illustrated development journey](https://az9713.github.io/gpt-6.3-astra-persistent-mode-demo/DEVELOPMENT-JOURNEY.html)**
